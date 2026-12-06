@@ -1,0 +1,11 @@
+[
+  {
+    "id": "cri_0001",
+    "nome": "NOME COMPLETO DA CRIANÇA",
+    "cpf": "000.000.000-00",
+    "nasc": "2026-03-10",
+    "ubs": "UBS Centro",
+    "acs": "Nome do ACS",
+    "doses": { "bcg": "2026-03-11", "hepb": "2026-03-11", "penta1": "2026-05-12" }
+  }
+]

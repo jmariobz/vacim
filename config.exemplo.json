@@ -1,0 +1,23 @@
+{
+  "firebase": {
+    "apiKey": "COLE_A_API_KEY",
+    "authDomain": "seu-projeto.firebaseapp.com",
+    "projectId": "seu-projeto",
+    "storageBucket": "seu-projeto.firebasestorage.app",
+    "messagingSenderId": "000000000000",
+    "appId": "1:000000000000:web:0000000000000000"
+  },
+  "orgao": { "nome": "Secretaria Municipal de Saúde de Município Exemplo", "municipio": "Município Exemplo", "uf": "UF" },
+  "encarregado": { "nome": "Nome do encarregado", "email": "encarregado@exemplo.gov.br" },
+  "marca": {
+    "nomeSistema": "VacIM",
+    "publico": "Menores de 1 ano",
+    "descricao": "Acompanhamento do calendário vacinal das crianças menores de 1 ano, por UBS e por ACS.",
+    "rotuloCoordenacao": "Coordenação de Imunização",
+    "corPrimaria": "#2a78d6",
+    "logo": "marca/logo.png"
+  },
+  "localDados": "São Paulo (southamerica-east1)",
+  "retencao": "Texto da política de retenção definida pela secretaria.",
+  "ubs": ["UBS Centro", "UBS Vila Nova"]
+}

@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>VacIM · Vacinação Infantil Municipal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<style>
+/* =====================================================================
+   VacIM · Vacinação Infantil Municipal · interface
+   Tokens de cor: claro por padrão; escuro pelo sistema ou pelo botão.
+   ===================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f9fafb; --surface-3:#f2f4f7;
+  --border:#e4e7ec; --border-strong:#d0d5dd;
+  --text:#101828; --text-2:#475467; --text-3:#667085;
+  --accent:#2a78d6; --accent-hover:#1f63b8; --accent-soft:#edf4fd; --accent-text:#1c5cab; --on-accent:#ffffff;
+  --ok:#0ca30c; --ok-text:#067306; --ok-soft:#eaf7ea;
+  --warn:#fab219; --warn-text:#9a5b00; --warn-soft:#fff6e0;
+  --crit:#d03b3b; --crit-text:#b42323; --crit-soft:#fdeeee;
+  --fut:#d0d5dd; --grid:#eaecf0; --axis:#c3c2b7;
+  --agenda:#7a5af8; --agenda-soft:#f2effe; --agenda-text:#5b3fd6;
+  --painel:#0891b2; --painel-soft:#e6f6fa; --painel-text:#0e7490;
+  --shadow-1:0 1px 2px rgba(16,24,40,.05);
+  --shadow-2:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+  --shadow-3:0 20px 40px -12px rgba(16,24,40,.22),0 4px 10px -4px rgba(16,24,40,.08);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-full:999px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --nav-w:248px; --topbar-h:64px; --bottom-h:70px;
+  --focus:0 0 0 3px rgba(42,120,214,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0b0d12; --surface:#13161c; --surface-2:#171b22; --surface-3:#1e232c;
+    --border:#262b35; --border-strong:#353b47;
+    --text:#f2f4f7; --text-2:#b8c0cc; --text-3:#8a93a3;
+    --accent:#3987e5; --accent-hover:#5a9cf0; --accent-soft:rgba(57,135,229,.15); --accent-text:#8cbcf5; --on-accent:#ffffff;
+    --ok-text:#5fd35f; --ok-soft:rgba(12,163,12,.16);
+    --warn-text:#fcc94f; --warn-soft:rgba(250,178,25,.14);
+    --crit-text:#f08a8a; --crit-soft:rgba(208,59,59,.18);
+    --fut:#3a404c; --grid:#232833; --axis:#383835;
+    --agenda:#8f76fa; --agenda-soft:rgba(122,90,248,.18); --agenda-text:#b9a9fd;
+    --painel:#22a9cc; --painel-soft:rgba(8,145,178,.18); --painel-text:#67d2ec;
+    --shadow-1:none; --shadow-2:0 1px 2px rgba(0,0,0,.4);
+    --shadow-3:0 24px 48px -12px rgba(0,0,0,.7);
+    --focus:0 0 0 3px rgba(57,135,229,.45);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b0d12; --surface:#13161c; --surface-2:#171b22; --surface-3:#1e232c;
+  --border:#262b35; --border-strong:#353b47;
+  --text:#f2f4f7; --text-2:#b8c0cc; --text-3:#8a93a3;
+  --accent:#3987e5; --accent-hover:#5a9cf0; --accent-soft:rgba(57,135,229,.15); --accent-text:#8cbcf5; --on-accent:#ffffff;
+  --ok-text:#5fd35f; --ok-soft:rgba(12,163,12,.16);
+  --warn-text:#fcc94f; --warn-soft:rgba(250,178,25,.14);
+  --crit-text:#f08a8a; --crit-soft:rgba(208,59,59,.18);
+  --fut:#3a404c; --grid:#232833; --axis:#383835;
+  --agenda:#8f76fa; --agenda-soft:rgba(122,90,248,.18); --agenda-text:#b9a9fd;
+  --painel:#22a9cc; --painel-soft:rgba(8,145,178,.18); --painel-text:#67d2ec;
+  --shadow-1:none; --shadow-2:0 1px 2px rgba(0,0,0,.4);
+  --shadow-3:0 24px 48px -12px rgba(0,0,0,.7);
+  --focus:0 0 0 3px rgba(57,135,229,.45);
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{font-family:var(--font);font-size:14px;line-height:1.5;color:var(--text);background:var(--bg);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg{flex-shrink:0}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:var(--r-sm)}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:var(--text-3)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- layout do app ---------- */
+.app{min-height:100vh;min-height:100dvh}
+.shell{min-width:0}
+main{max-width:1280px;margin:0 auto;padding:24px 32px 48px}
+main>section{animation:fade .2s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* navegação: barra lateral no computador, barra inferior no celular */
+.nav{position:fixed;z-index:60;background:var(--surface);display:flex}
+.nav-brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px}
+.nav-brand b{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.nav-brand small{display:block;font-size:12px;color:var(--text-3);font-weight:500}
+.nav-btn{--sec:var(--accent);--sec-soft:var(--accent-soft);--sec-text:var(--accent-text);
+  display:flex;align-items:center;gap:12px;border-radius:var(--r-md);color:var(--text-2);font-weight:500;transition:background .15s,color .15s}
+.nav-btn[data-aba="agenda"]{--sec:var(--agenda);--sec-soft:var(--agenda-soft);--sec-text:var(--agenda-text)}
+.nav-btn[data-aba="painel"]{--sec:var(--painel);--sec-soft:var(--painel-soft);--sec-text:var(--painel-text)}
+.nav-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--sec-soft);color:var(--sec);transition:background .15s,color .15s}
+.nav-ic svg{width:19px;height:19px}
+.nav-btn:hover{background:var(--surface-3);color:var(--text)}
+.nav-btn.active{background:var(--sec-soft);color:var(--sec-text);font-weight:600}
+.nav-btn.active .nav-ic{background:var(--sec);color:#fff}
+.nav-btn[data-aba="criancas"].active .nav-ic{color:var(--on-accent)}
+.nav-foot{margin-top:auto;padding:12px 4px 0;border-top:1px solid var(--border);font-size:12px;color:var(--text-3);display:flex;flex-direction:column;gap:10px}
+.nav-help{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent-text);font-weight:600;font-size:13px;text-align:left}
+.nav-help svg{width:18px;height:18px}
+.nav-help:hover{background:var(--accent);color:var(--on-accent)}
+#navFoot{padding:0 8px}
+
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.logo svg{width:26px;height:26px}
+
+.topbar{position:sticky;top:0;z-index:50;height:var(--topbar-h);background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 32px}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.topbar{background:var(--bg)}}
+.tb-title{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.tb-title .logo{display:none}
+.tb-title h1{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title p{font-size:12.5px;color:var(--text-3);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.perfil-badge{font-size:12.5px;font-weight:500;color:var(--text-2);padding:6px 12px;border:1px solid var(--border);border-radius:var(--r-full);
+  background:var(--surface);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (min-width:1024px){
+  .app{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr)}
+  .nav{top:0;left:0;bottom:0;width:var(--nav-w);flex-direction:column;gap:4px;padding:20px 12px;border-right:1px solid var(--border)}
+  .nav-btn{padding:8px 10px;font-size:14.5px}
+  .help-btn{display:none}
+  .shell{grid-column:2}
+}
+@media (max-width:1023px){
+  .nav{left:0;right:0;bottom:0;height:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px));padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--border);justify-content:space-around;gap:4px}
+  .nav-brand,.nav-foot{display:none}
+  .nav-btn{flex:1;max-width:160px;flex-direction:column;justify-content:center;gap:3px;font-size:12.5px;padding:4px 4px;border-radius:var(--r-md)}
+  .nav-btn:hover{background:transparent}
+  .nav-btn.active{background:transparent}
+  .nav-ic{width:60px;height:32px;border-radius:var(--r-full);background:transparent}
+  .nav-ic svg{width:22px;height:22px}
+  .nav-btn.active .nav-ic{background:var(--sec);color:#fff;box-shadow:0 4px 10px -4px var(--sec)}
+  .nav-btn[data-aba="criancas"].active .nav-ic{color:var(--on-accent)}
+  .app{padding-bottom:calc(var(--bottom-h) + env(safe-area-inset-bottom,0px))}
+  .tb-title .logo{display:grid;width:32px;height:32px;border-radius:9px}
+  .tb-title .logo svg{width:22px;height:22px}
+  .topbar{padding:0 20px;padding-top:env(safe-area-inset-top,0px);height:calc(var(--topbar-h) + env(safe-area-inset-top,0px))}
+  main{padding:20px 20px 32px}
+}
+@media (max-width:640px){
+  .topbar{padding-left:16px;padding-right:12px;gap:8px}
+  .tb-title h1{font-size:16px}
+  .perfil-badge{display:none}
+  main{padding:16px 16px 28px}
+}
+
+/* ---------- cabeçalho de seção ---------- */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.page-head h2{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.page-head p{color:var(--text-3);margin-top:2px}
+.page-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){.page-head h2{font-size:19px}.page-actions{width:100%}.page-actions .btn{flex:1}#critSub{display:none}}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--r-sm);
+  font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-1)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-secondary{background:var(--surface);border-color:var(--border-strong);color:var(--text);box-shadow:var(--shadow-1)}
+.btn-secondary:hover{background:var(--surface-3)}
+.btn-ghost{color:var(--text-2)}
+.btn-ghost:hover{background:var(--surface-3);color:var(--text)}
+.btn-danger{color:var(--crit-text)}
+.btn-danger:hover{background:var(--crit-soft)}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:7px}
+.btn-sm svg{width:16px;height:16px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.icon-btn{width:38px;height:38px;border-radius:var(--r-sm);display:inline-grid;place-items:center;color:var(--text-2);border:1px solid var(--border);background:var(--surface)}
+.icon-btn:hover{background:var(--surface-3);color:var(--text)}
+.icon-btn svg{width:18px;height:18px}
+.icon-moon{display:none}
+:root[data-theme="dark"] .icon-sun{display:none}
+:root[data-theme="dark"] .icon-moon{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .icon-sun{display:none}:root:not([data-theme="light"]) .icon-moon{display:block}}
+
+/* status da nuvem */
+.btn-cloud-status{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--border);
+  background:var(--surface);font-size:12.5px;font-weight:500;color:var(--text-2);white-space:nowrap}
+.btn-cloud-status:hover{background:var(--surface-3)}
+.cloud-dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex-shrink:0}
+.status-conectado .cloud-dot,.cloud-dot.status-conectado{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.status-conectando .cloud-dot,.cloud-dot.status-conectando{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft);animation:pulse 1.2s infinite}
+.status-erro .cloud-dot,.cloud-dot.status-erro{background:var(--crit);box-shadow:0 0 0 3px var(--crit-soft)}
+@keyframes pulse{50%{opacity:.45}}
+@media (max-width:640px){.btn-cloud-status{width:38px;padding:0;justify-content:center}.btn-cloud-status .cloud-text{display:none}}
+
+/* ---------- campos ---------- */
+.input,.select,textarea.input{width:100%;height:40px;padding:0 12px;border-radius:var(--r-sm);border:1px solid var(--border-strong);
+  background:var(--surface);color:var(--text);font-size:14px;transition:border-color .15s,box-shadow .15s;box-shadow:var(--shadow-1)}
+textarea.input{height:auto;min-height:88px;padding:10px 12px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+.input:hover,.select:hover{border-color:var(--text-3)}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);box-shadow:var(--focus)}
+.input[readonly]{background:var(--surface-3);color:var(--text-2)}
+.input.is-invalid{border-color:var(--crit)}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>label,.label{font-size:13px;font-weight:500;color:var(--text-2)}
+.field .hint{font-size:12px;color:var(--text-3)}
+.field .err{font-size:12px;color:var(--crit-text);font-weight:500}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-3);pointer-events:none}
+.search .input{padding-left:40px}
+.sel-ic{position:relative;min-width:0}
+.sel-ic>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--accent);pointer-events:none;z-index:1}
+.sel-ic .select{padding-left:38px}
+@media (max-width:767px){.input,.select,textarea.input{font-size:16px}}
+
+/* ---------- indicadores ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat{position:relative;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px;
+  display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-1);min-width:0;transition:border-color .15s,box-shadow .15s,background .15s}
+button.stat:hover{border-color:var(--border-strong);box-shadow:var(--shadow-2)}
+.stat-label{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--text-2)}
+.stat-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;background:var(--accent-soft);color:var(--accent)}
+.stat-ic svg{width:19px;height:19px}
+.stat-ic.ok{background:var(--ok-soft);color:var(--ok-text)}
+.stat-ic.prox{background:var(--warn-soft);color:var(--warn-text)}
+.stat-ic.atr{background:var(--crit-soft);color:var(--crit-text)}
+.stat-ic.ag{background:var(--agenda-soft);color:var(--agenda)}
+.stat-ic.pn{background:var(--painel-soft);color:var(--painel)}
+.stat{--st-c:var(--accent);--st-soft:var(--accent-soft)}
+.stat.ok{--st-c:var(--ok);--st-soft:var(--ok-soft)}.stat.prox{--st-c:var(--warn);--st-soft:var(--warn-soft)}.stat.atr{--st-c:var(--crit);--st-soft:var(--crit-soft)}
+.stat-value{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--text);margin-top:6px}
+.stat-sub{font-size:12.5px;color:var(--text-3)}
+.stat .meter{margin-top:8px}
+.stat.is-active{border-color:var(--st-c);box-shadow:0 0 0 1px var(--st-c) inset;background:var(--st-soft)}
+.stat.is-active::after{content:"Filtrando";position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;color:#fff;background:var(--st-c);padding:2px 8px;border-radius:var(--r-full)}
+.stat.prox.is-active::after{color:#3d2a00}
+button.stat:active{transform:scale(.985)}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex-shrink:0}
+.sdot.ok{background:var(--ok)}.sdot.prox{background:var(--warn)}.sdot.atr{background:var(--crit)}.sdot.acc{background:var(--accent)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.stats{gap:10px;margin-bottom:10px}.stat{padding:12px 14px}.stat-value{font-size:26px;margin-top:4px}.stat-ic{width:30px;height:30px;border-radius:9px}.stat-ic svg{width:17px;height:17px}
+  .stat.is-active::after{content:"";top:10px;right:10px;width:10px;height:10px;padding:0}
+  .stat-label{flex-direction:column;align-items:flex-start;gap:8px;line-height:1.25}}
+@media (max-width:480px){.toolbar .sel-ic>svg{display:none}.toolbar .sel-ic .select{padding-left:12px}}
+.tip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3);margin:-8px 2px 16px}
+.tip svg{width:16px;height:16px;color:var(--accent)}
+@media (max-width:640px){.tip{margin:0 2px 14px}}
+
+/* medidor (cobertura) */
+.meter{height:6px;border-radius:var(--r-full);background:var(--surface-3);overflow:hidden}
+.meter>span{display:block;height:100%;border-radius:var(--r-full);background:var(--accent)}
+
+/* etiquetas de status: sempre ponto + texto */
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--r-full);font-size:12px;font-weight:600;white-space:nowrap;
+  background:var(--surface-3);color:var(--text-2)}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.tag.ok{background:var(--ok-soft);color:var(--ok-text)}
+.tag.prox{background:var(--warn-soft);color:var(--warn-text)}
+.tag.atr{background:var(--crit-soft);color:var(--crit-text)}
+.tag.acc{background:var(--accent-soft);color:var(--accent-text)}
+.tag.plain::before,.tag.i::before{display:none}
+.tag svg{width:14px;height:14px;margin-left:-2px}
+
+/* ---------- cartões ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.card-head h3{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.card-head p{font-size:12.5px;color:var(--text-3)}
+.card-body{padding:16px 20px 20px}
+@media (max-width:640px){.card-head{padding:14px 16px}.card-body{padding:14px 16px 16px}}
+
+/* ---------- barra de filtros ---------- */
+.toolbar{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.toolbar.no-ubs{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.toolbar,.toolbar.no-ubs{grid-template-columns:1fr 1fr}.toolbar .search{grid-column:1/-1}}
+@media (max-width:480px){.toolbar{gap:8px}.toolbar:not(.no-ubs) #wrapFOrdem{grid-column:1/-1}}
+.list-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:500;color:var(--text-2);margin:4px 2px 10px}
+/* legenda das cores, sempre à vista */
+.cores{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 12px}
+.cor{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 9px;border-radius:var(--r-full);font-size:12.5px;font-weight:600;background:var(--surface-3);color:var(--text-2)}
+.cor svg{width:15px;height:15px}
+.cor.ok{background:var(--ok-soft);color:var(--ok-text)}
+.cor.prox{background:var(--warn-soft);color:var(--warn-text)}
+.cor.atr{background:var(--crit-soft);color:var(--crit-text)}
+.cor.fut svg{color:var(--text-3)}
+.cor-mais{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;margin-left:auto;border-radius:var(--r-full);font-size:12.5px;font-weight:600;color:var(--accent-text)}
+.cor-mais svg{width:15px;height:15px}
+.cor-mais:hover{background:var(--accent-soft)}
+@media (max-width:640px){.cores{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cor{font-size:12px;height:32px}.cor-mais{grid-column:1/-1;margin:0;justify-content:center;background:var(--accent-soft)}}
+.legend-inline{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.legend-inline span{display:inline-flex;align-items:center;gap:6px}
+.legend-inline i{width:14px;height:6px;border-radius:3px;display:inline-block;background:var(--fut)}
+.legend-inline i.ok{background:var(--ok)}.legend-inline i.prox{background:var(--warn)}.legend-inline i.atr{background:var(--crit)}
+
+/* ---------- lista de crianças ---------- */
+.grp{margin-bottom:12px}
+.grp-head{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-md);text-align:left;box-shadow:var(--shadow-1)}
+.grp-head:hover{background:var(--surface-2)}
+.grp-chev{width:18px;height:18px;color:var(--text-3);transition:transform .2s}
+.grp.open .grp-chev{transform:rotate(90deg)}
+.grp-name{font-weight:600;font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-stats{display:flex;align-items:center;gap:14px;flex-shrink:0;font-size:12.5px;color:var(--text-3)}
+.grp-cov{display:flex;align-items:center;gap:8px;width:150px}
+.grp-cov .meter{flex:1}
+.grp-cov b{font-weight:600;color:var(--text-2);min-width:34px;text-align:right}
+.grp-body{margin-top:8px}
+.grp:not(.open) .grp-body{display:none}
+@media (max-width:640px){.grp-head{flex-wrap:wrap;row-gap:8px}.grp-stats{width:100%;padding-left:30px;justify-content:space-between}.grp-cov{width:auto;flex:1;max-width:180px}}
+
+.rows{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow-1);overflow:hidden}
+.row{--st:transparent;position:relative;width:100%;display:grid;grid-template-columns:40px minmax(0,1.5fr) 180px minmax(0,1.4fr) 150px 16px;align-items:center;gap:16px;
+  padding:12px 16px 12px 20px;text-align:left;border-top:1px solid var(--border);transition:background .12s}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--st)}
+.row.st-atr{--st:var(--crit)}.row.st-prox{--st:var(--warn)}.row.st-ok{--st:var(--ok)}
+.row:active{background:var(--surface-3)}
+.row:first-child{border-top:0}
+.row:hover{background:var(--surface-2)}
+.row>svg{width:16px;height:16px;color:var(--text-3)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0}
+.avatar svg{width:20px;height:20px}
+.avatar.st-atr{background:var(--crit-soft);color:var(--crit-text)}
+.avatar.st-prox{background:var(--warn-soft);color:var(--warn-text)}
+.avatar.st-ok{background:var(--ok-soft);color:var(--ok-text)}
+.row-main{min-width:0}
+.row-name{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-meta{display:block;font-size:12.5px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-next{min-width:0;font-size:12.5px;display:flex;gap:8px;align-items:flex-start}
+.row-next>svg{width:16px;height:16px;margin-top:1px;color:var(--text-3)}
+.rn-txt{min-width:0;flex:1}
+.row-next b{display:block;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-next .rn-txt>span{display:block;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-next.atr b,.row-next.atr>svg{color:var(--crit-text)}
+.row-next.prox b,.row-next.prox>svg{color:var(--warn-text)}
+.row-next.ok b,.row-next.ok>svg{color:var(--ok-text)}
+.row-next.fut>svg{color:var(--accent)}
+.row-status{display:flex;justify-content:flex-end}
+@media (max-width:1180px){.row{grid-template-columns:40px minmax(0,1.4fr) 150px minmax(0,1.2fr) 140px 16px;gap:12px}}
+@media (max-width:900px){
+  .row{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"av main" "av st" "av track" "av next";row-gap:10px;column-gap:12px;align-items:start;padding:14px 16px 14px 18px}
+  .row .avatar{grid-area:av;width:44px;height:44px;font-size:14px}.row-main{grid-area:main;align-self:center}.row-status{grid-area:st;justify-content:flex-start}
+  .row .track{grid-area:track}.row-next{grid-area:next;font-size:13.5px}.row>svg{display:none}
+  .row-name{white-space:normal;font-size:15px;line-height:1.3}
+  .row-meta{font-size:13px;margin-top:2px}
+  .row-next>svg{width:18px;height:18px}
+  .row-next .rn-txt>span{white-space:normal}
+  .row-status .tag{height:28px;font-size:12.5px;padding:0 12px}
+}
+
+/* linha do tempo dos marcos (ao nascer → 12 meses) */
+.track{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:100%}
+.trk{display:flex;flex-direction:column;gap:3px;align-items:stretch;min-width:0}
+.trk i{display:block;height:6px;border-radius:3px;background:var(--fut)}
+.trk.ok i{background:var(--ok)}.trk.prox i{background:var(--warn)}.trk.atr i{background:var(--crit)}
+.trk.inv i{background:repeating-linear-gradient(135deg,var(--crit) 0 3px,var(--crit-soft) 3px 6px)}
+.trk em{font-style:normal;font-size:10px;line-height:1;color:var(--text-3);text-align:center}
+.trk.atr em{color:var(--crit-text);font-weight:700}
+@media (max-width:900px){.track{max-width:380px;gap:4px}.trk i{height:8px;border-radius:4px}.trk em{font-size:10.5px}}
+
+.empty{padding:48px 16px;text-align:center;color:var(--text-3)}
+.empty svg{width:28px;height:28px;margin:0 auto 12px;display:block;color:var(--accent);box-sizing:content-box;padding:14px;border-radius:50%;background:var(--accent-soft)}
+.empty b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}
+
+/* ---------- painel lateral / folha (caderneta e formulários) ---------- */
+.overlay{position:fixed;inset:0;z-index:2100;background:rgba(16,24,40,.45);display:flex;animation:ovIn .2s ease-out}
+:root[data-theme="dark"] .overlay{background:rgba(0,0,0,.6)}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.sheet{background:var(--surface);display:flex;flex-direction:column;box-shadow:var(--shadow-3);outline:none;min-height:0}
+.overlay.is-drawer{justify-content:flex-end}
+.overlay.is-drawer .sheet{width:min(600px,100%);height:100%;border-left:1px solid var(--border);animation:inRight .28s cubic-bezier(.2,.8,.2,1)}
+.overlay.is-dialog{align-items:center;justify-content:center;padding:24px}
+.overlay.is-dialog .sheet{width:min(620px,100%);max-height:min(88vh,860px);border-radius:var(--r-lg);border:1px solid var(--border);animation:inUp .22s ease-out}
+.overlay.no-anim,.overlay.no-anim .sheet{animation:none}
+@keyframes inRight{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes inUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sheet-head .avatar{width:44px;height:44px;font-size:14px}
+.sh-info{flex:1;min-width:0}
+.sh-info h2{font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.sh-info p{font-size:12.5px;color:var(--text-3);margin-top:2px}
+.sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;overscroll-behavior:contain}
+.sheet-foot{display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;background:var(--surface)}
+.sheet-foot .spacer{flex:1}
+.handle{display:none}
+@media (max-width:719px){
+  .overlay.is-drawer,.overlay.is-dialog{align-items:flex-end;justify-content:stretch;padding:0}
+  .overlay.is-drawer .sheet,.overlay.is-dialog .sheet{width:100%;height:auto;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;border:0;animation:inSheet .28s cubic-bezier(.2,.8,.2,1)}
+  .overlay.is-drawer .sheet{height:92vh;height:92dvh}
+  .handle{display:block;width:36px;height:4px;border-radius:2px;background:var(--border-strong);margin:8px auto 0;flex-shrink:0}
+  .sheet-head{padding:12px 16px 14px}
+  .sheet-body{padding:16px}
+  .sheet-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .sheet-foot .btn{flex:1}
+  .sheet-foot .spacer{display:none}
+}
+@keyframes inSheet{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+
+/* resumo da caderneta */
+.summary{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2)}
+.sum-lbl{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:-4px}
+.summary .meter{grid-column:1/-1;height:8px}
+.sum-main{font-size:13px;color:var(--text-2)}
+.sum-main b{font-size:20px;font-weight:600;color:var(--text);letter-spacing:-.01em;margin-right:4px}
+/* destaque: o que fazer agora */
+.next{--n:var(--accent);--n-soft:var(--accent-soft);--n-text:var(--accent-text);
+  display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:12px;padding:16px;border-radius:var(--r-lg);
+  border:1px solid var(--border);background:var(--n-soft);border-color:color-mix(in srgb,var(--n) 30%,var(--border))}
+.next.atr{--n:var(--crit);--n-soft:var(--crit-soft);--n-text:var(--crit-text)}
+.next.prox{--n:var(--warn);--n-soft:var(--warn-soft);--n-text:var(--warn-text)}
+.next.ok{--n:var(--ok);--n-soft:var(--ok-soft);--n-text:var(--ok-text)}
+.next-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--n);color:#fff;grid-row:span 2}
+.next.prox .next-ic{color:#3d2a00}
+.next-ic svg{width:26px;height:26px}
+.next-t{font-size:16px;font-weight:700;color:var(--n-text);line-height:1.3}
+.next-s{font-size:13px;color:var(--text-2)}
+.next-vacs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vchip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-full);background:var(--surface);border:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--text)}
+.vchip svg{width:14px;height:14px;color:var(--n)}
+.next-btn{grid-column:1/-1;margin-top:12px;height:46px;font-size:15px;font-weight:600}
+.next-btn svg{width:20px;height:20px}
+@media (min-width:720px){.next-btn{justify-self:start}}
+@media (max-width:719px){.next-btn{width:100%}}
+
+/* marcos e doses */
+.ms{margin-top:16px;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.ms-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.ms-title{font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.ms-age{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 7px;border-radius:7px;background:var(--accent-soft);color:var(--accent-text);font-size:12px;font-weight:700}
+.ms-when{font-size:12px;color:var(--text-3)}
+.ms-head .tag{margin-left:auto}
+.ms-visit{display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--accent-soft);border-bottom:1px solid var(--border)}
+.ms-visit .field{max-width:220px}
+.visit-doses{display:flex;flex-wrap:wrap;gap:8px 16px}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.visit-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ms-visit .field label{color:var(--accent-text)}
+.dose{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--border)}
+.dose-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--text-3)}
+.dose-ic svg{width:16px;height:16px}
+.dose-ic.ap{background:var(--ok-soft);color:var(--ok-text)}
+.dose-ic.at{background:var(--crit-soft);color:var(--crit-text)}
+.dose-ic.pr{background:var(--warn-soft);color:var(--warn-text)}
+.ms-head+.dose,.ms-visit+.dose{border-top:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--fut)}
+.dot.ap{background:var(--ok)}.dot.at{background:var(--crit)}.dot.pr{background:var(--warn)}
+.dose-nome{font-weight:500;font-size:14px;line-height:1.3}
+.dose-sub{font-size:12px;color:var(--text-3);margin-top:1px}
+.dose-sub.ok{color:var(--ok-text)}.dose-sub.atrasada{color:var(--crit-text);font-weight:500}.dose-sub.aguardando{color:var(--text-3)}
+.dose-ctl{display:flex;align-items:center;gap:6px}
+.dose-date-in{width:148px;height:36px;padding:0 8px;border-radius:var(--r-sm);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-variant-numeric:tabular-nums}
+.dose-date-in:focus{outline:none;border-color:var(--accent);box-shadow:var(--focus)}
+.dose-date-in.preenchida{border-color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--border));background:var(--ok-soft);color:var(--ok-text);font-weight:600}
+.dose-date-in.invalida{border-color:var(--crit);background:var(--crit-soft);color:var(--crit-text);font-weight:600}
+@media (max-width:560px){
+  .dose{grid-template-columns:30px minmax(0,1fr);row-gap:10px;padding:12px 14px}
+  .dose-ctl{grid-column:2}
+  .dose-date-in{flex:1;width:auto;font-size:16px;height:44px}
+  .dose-ctl .btn{height:44px}
+  .dose-nome{font-size:15px}.dose-sub{font-size:13px}
+}
+
+/* ---------- formulário ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+.note{padding:12px 14px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;color:var(--text-2)}
+.field>label svg{width:15px;height:15px;color:var(--accent);vertical-align:-3px;margin-right:6px}
+
+/* ---------- registrar vacinas ---------- */
+.passo{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:0 0 12px}
+.passo+*{margin-bottom:22px}
+.passo-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;flex-shrink:0}
+.quando{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quando button{height:52px;border-radius:var(--r-md);border:1.5px solid var(--border-strong);background:var(--surface);font-weight:600;font-size:14.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.quando button small{font-size:11.5px;font-weight:500;color:var(--text-3)}
+.quando button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text);box-shadow:0 0 0 1px var(--accent) inset}
+.quando button.on small{color:var(--accent-text)}
+#regData{margin-top:10px}
+.reg-list{display:flex;flex-direction:column;gap:8px}
+.reg-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r-md);cursor:pointer;background:var(--surface);transition:border-color .12s,background .12s}
+.reg-item input{position:absolute;opacity:0;pointer-events:none}
+.reg-box{width:28px;height:28px;border-radius:8px;border:2px solid var(--border-strong);display:grid;place-items:center;color:transparent;background:var(--surface)}
+.reg-box svg{width:18px;height:18px;stroke-width:3}
+.reg-item:has(input:checked){border-color:var(--ok);background:var(--ok-soft)}
+.reg-item:has(input:checked) .reg-box{background:var(--ok);border-color:var(--ok);color:#fff}
+.reg-item:has(input:focus-visible){box-shadow:var(--focus)}
+.reg-nome{font-weight:600;font-size:14.5px;line-height:1.3}
+.reg-sub{font-size:12.5px;color:var(--text-3)}
+.reg-aviso{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--text-3);margin-top:12px}
+.reg-aviso svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+
+/* ---------- guia de primeiro acesso ---------- */
+.overlay.is-guide{align-items:center;justify-content:center;padding:24px;z-index:2500}
+.guide{width:min(460px,100%);background:var(--surface);border-radius:22px;box-shadow:var(--shadow-3);overflow:hidden;display:flex;flex-direction:column;max-height:min(92vh,760px);animation:inUp .25s ease-out}
+.g-art{--g:var(--accent);position:relative;height:150px;flex-shrink:0;display:grid;place-items:center;overflow:hidden;
+  background:var(--g);background:linear-gradient(135deg,var(--g),color-mix(in srgb,var(--g) 60%,#101828))}
+.g-art::before,.g-art::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
+.g-art::before{width:220px;height:220px;right:-70px;top:-90px}
+.g-art::after{width:140px;height:140px;left:-50px;bottom:-70px}
+.g-art .g-big{position:relative;z-index:1;width:78px;height:78px;border-radius:24px;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.g-art .g-big svg{width:40px;height:40px}
+.g-body{padding:22px 24px 8px;overflow-y:auto}
+.g-step{font-size:12px;font-weight:700;color:var(--accent-text);text-transform:uppercase;letter-spacing:.06em}
+.g-body h2{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:4px 0 8px;line-height:1.25}
+.g-body>p{font-size:14.5px;color:var(--text-2);line-height:1.55}
+.g-extra{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.g-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-md);background:var(--surface-2);border:1px solid var(--border)}
+.g-row .g-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.g-row .g-ic svg{width:21px;height:21px}
+.g-row b{display:block;font-size:14px}
+.g-row span{display:block;font-size:12.5px;color:var(--text-3);line-height:1.4}
+.g-ic.ok{background:var(--ok-soft);color:var(--ok-text)}.g-ic.prox{background:var(--warn-soft);color:var(--warn-text)}
+.g-ic.atr{background:var(--crit-soft);color:var(--crit-text)}.g-ic.fut{background:var(--surface-3);color:var(--text-3)}
+.g-ic.ag{background:var(--agenda-soft);color:var(--agenda)}.g-ic.pn{background:var(--painel-soft);color:var(--painel)}
+.g-track{padding:12px;border-radius:var(--r-md);border:1px dashed var(--border-strong)}
+.g-track .track{max-width:none}
+.g-track p{font-size:12.5px;color:var(--text-3);margin-top:8px}
+.g-foot{display:flex;align-items:center;gap:8px;padding:16px 24px calc(18px + env(safe-area-inset-bottom,0px))}
+.g-dots{display:flex;gap:6px;flex:1}
+.g-dots i{width:8px;height:8px;border-radius:4px;background:var(--border-strong);transition:width .2s,background .2s}
+.g-dots i.on{width:22px;background:var(--accent)}
+.g-foot .btn{height:44px}
+@media (max-width:560px){
+  .overlay.is-guide{align-items:flex-end;padding:0}
+  .guide{width:100%;border-radius:22px 22px 0 0;max-height:94dvh}
+  .g-art{height:120px}
+  .g-body{padding:18px 20px 4px}
+  .g-foot{padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- agenda ---------- */
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--surface-3);border:1px solid var(--border)}
+.seg button{height:32px;padding:0 14px;border-radius:7px;font-size:13px;font-weight:500;color:var(--text-2);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button svg{width:16px;height:16px}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-2)}
+.ag-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ag-bar .select{width:auto;min-width:200px}
+.ag-bar .spacer{flex:1}
+.ag-bar .sel-ic .select{width:100%}
+@media (max-width:640px){.ag-bar .select{flex:1;min-width:0}.ag-bar .sel-ic{flex:1;min-width:0}.ag-bar .seg{width:100%}.ag-bar .seg button{flex:1}.ag-bar .spacer{display:none}
+  .page-head .ag-bar{width:100%}
+  .ag-item{grid-template-columns:48px minmax(0,1fr);row-gap:6px}
+  .ag-item>.tag{grid-column:2;justify-self:start}
+  .ag-date{grid-row:span 2;align-self:start}}
+.ag-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:1180px){.ag-layout{grid-template-columns:1fr}}
+.cal-top{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.cal-top h3{font-size:15px;font-weight:600;flex:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:12px}
+.cal-dow{font-size:11px;font-weight:600;color:var(--text-3);text-align:center;padding:4px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.cal-cell{min-height:92px;border-radius:var(--r-sm);padding:6px 8px;border:1px solid transparent;display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;background:transparent}
+.cal-cell.empty{pointer-events:none}
+.cal-cell.tem{background:var(--surface-2);border-color:var(--border);cursor:pointer}
+.cal-cell.tem:hover{border-color:var(--border-strong)}
+.cal-cell.sel{border-color:var(--agenda);box-shadow:0 0 0 1px var(--agenda) inset;background:var(--agenda-soft)}
+.cal-top-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.cal-num{font-size:12.5px;font-weight:500;color:var(--text-2);width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cal-cell.hoje .cal-num{background:var(--agenda);color:#fff;font-weight:600}
+.cal-count{font-size:11px;font-weight:600;height:20px;min-width:20px;padding:0 6px;border-radius:var(--r-full);display:inline-grid;place-items:center}
+.cal-count.atr{background:var(--crit-soft);color:var(--crit-text)}
+.cal-count.prox{background:var(--warn-soft);color:var(--warn-text)}
+.cal-count.fut{background:var(--agenda-soft);color:var(--agenda-text)}
+.cal-names{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cal-name{font-size:11px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;padding:1px 4px}
+.cal-name:hover{background:var(--surface-3);color:var(--text)}
+.cal-name.mais{color:var(--text-3)}
+@media (max-width:760px){
+  .cal{gap:2px;padding:8px}
+  .cal-cell{min-height:52px;padding:4px 2px;align-items:center;justify-content:flex-start}
+  .cal-top-row{flex-direction:column;gap:2px}
+  .cal-names{display:none}
+  .cal-count{height:16px;min-width:16px;font-size:10px;padding:0 4px}
+}
+.ag-side h4{font-size:13px;font-weight:600;color:var(--text-2);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.ag-side h4:first-child{margin-top:0}
+.ag-side h4 svg{width:16px;height:16px;color:var(--crit-text)}
+@media (min-width:1180px){.ag-side{max-height:calc(100vh - 260px);overflow-y:auto}}
+.ag-list{display:flex;flex-direction:column}
+.ag-item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-sm);text-align:left;width:100%}
+.ag-item:hover{background:var(--surface-3)}
+.ag-date{width:44px;height:44px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-3);line-height:1}
+.ag-date b{font-size:16px;font-weight:600}
+.ag-date small{font-size:10px;text-transform:uppercase;color:var(--text-3);margin-top:3px;letter-spacing:.04em}
+.ag-date.atr{background:var(--crit-soft);color:var(--crit-text)}.ag-date.atr small{color:var(--crit-text)}
+.ag-date.prox{background:var(--warn-soft);color:var(--warn-text)}.ag-date.prox small{color:var(--warn-text)}
+.ag-info{min-width:0}
+.ag-nome{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-sub{font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag-group{margin-bottom:16px}
+.ag-group-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--text);padding:0 12px 6px}
+.ag-group-h svg{width:18px;height:18px}
+.ag-group-h.atr svg{color:var(--crit-text)}.ag-group-h.prox svg{color:var(--warn-text)}
+.ag-group-h .tag{margin-left:auto}
+
+/* ---------- painel ---------- */
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.charts .wide{grid-column:1/-1}
+@media (max-width:900px){.charts{grid-template-columns:1fr}}
+.chart{position:relative;width:100%}
+.viz-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12.5px;color:var(--text-2)}
+.viz-legend span{display:inline-flex;align-items:center;gap:8px}
+.viz-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.viz-legend b{font-weight:600;color:var(--text)}
+details.viz-table{margin-top:12px;font-size:12.5px}
+details.viz-table summary{cursor:pointer;color:var(--accent-text);font-weight:500;width:max-content}
+details.viz-table table{width:100%;margin-top:8px;border-collapse:collapse}
+details.viz-table td,details.viz-table th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;font-variant-numeric:tabular-nums}
+details.viz-table th{color:var(--text-3);font-weight:500}
+details.viz-table td:last-child,details.viz-table th:last-child{text-align:right}
+
+/* tabela de pendências */
+.table-wrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:13.5px}
+.table th{text-align:left;font-size:12px;font-weight:500;color:var(--text-3);padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);white-space:nowrap}
+.table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.table tr:last-child td{border-bottom:0}
+.table tbody tr{cursor:pointer}
+.table tbody tr:hover td{background:var(--surface-2)}
+.t-name b{display:block;font-weight:600}
+.t-name span{font-size:12px;color:var(--text-3)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.table td svg{width:16px;height:16px;color:var(--text-3)}
+.chip{font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--crit-soft);color:var(--crit-text);white-space:nowrap}
+@media (max-width:760px){
+  .table thead{display:none}
+  .table,.table tbody,.table tr,.table td{display:block;width:100%}
+  .table tr{padding:12px 16px;border-bottom:1px solid var(--border)}
+  .table tr:last-child{border-bottom:0}
+  .table td{padding:3px 0;border:0}
+  .table td[data-l]::before{content:attr(data-l) ": ";color:var(--text-3);font-size:12px}
+  .table td.t-name::before,.table td.t-act::before{display:none}
+  .table td.t-act{display:none}
+}
+
+/* ---------- login ---------- */
+#loginScreen{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.login-card{width:min(960px,100%);display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-3);overflow:hidden;margin:auto}
+.login-brand{background:var(--accent);color:var(--on-accent);padding:40px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.login-brand::after{content:"";position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.login-brand .logo{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.16)}
+.login-brand .logo svg{width:40px;height:40px}
+.login-brand h1{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:auto}
+.login-brand p{font-size:14px;opacity:.85;max-width:320px}
+.login-brand ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;opacity:.9;margin-top:8px}
+.login-brand li{display:flex;gap:8px;align-items:center}
+.login-brand li svg{width:16px;height:16px}
+.login-form{padding:36px 40px;display:flex;flex-direction:column;gap:16px}
+.login-form h2{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.login-sub{color:var(--text-3);font-size:13.5px;margin-top:-10px}
+.perfil-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.perfil-opt{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:13px;font-weight:500;color:var(--text-2);text-align:left;background:var(--surface)}
+.perfil-opt:hover{border-color:var(--border-strong);background:var(--surface-2);color:var(--text)}
+.perfil-opt svg{width:16px;height:16px;color:var(--text-3)}
+.perfil-opt.ativo{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text);box-shadow:0 0 0 1px var(--accent) inset}
+.perfil-opt.ativo svg{color:var(--accent-text)}
+.perfil-opt.coord{grid-column:1/-1}
+.pw{position:relative}
+.pw .input{height:44px;padding-right:44px}
+.pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;color:var(--text-3);border-radius:6px}
+.pw button:hover{color:var(--text);background:var(--surface-3)}
+.pw button svg{width:18px;height:18px}
+.login-btn{height:44px;width:100%}
+.login-error{min-height:18px;font-size:13px;font-weight:500;color:var(--crit-text)}
+.login-cloud-bar{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-3);padding-top:14px;border-top:1px solid var(--border)}
+.btn-link-cloud{margin-left:auto;color:var(--accent-text);font-weight:500;font-size:12.5px}
+.btn-link-cloud:hover{text-decoration:underline}
+@media (max-width:820px){
+  #loginScreen{padding:16px;align-items:flex-start}
+  .login-card{grid-template-columns:1fr}
+  .login-brand{padding:24px;flex-direction:row;align-items:center;gap:14px}
+  .login-brand h1{margin-top:0;font-size:19px}
+  .login-brand p,.login-brand ul,.login-brand::after{display:none}
+  .login-orgao{font-size:12px;margin-top:2px}
+  .login-brand .logo{width:44px;height:44px;border-radius:12px}
+  .login-brand .logo svg{width:30px;height:30px}
+  .login-form{padding:24px 20px}
+}
+
+/* ---------- aviso (toast) ---------- */
+#toast{position:fixed;left:50%;bottom:24px;z-index:3000;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:10px;background:var(--text);color:var(--bg);padding:12px 18px 12px 14px;border-radius:14px;font-size:14px;font-weight:600;box-shadow:var(--shadow-3);
+  width:max-content;max-width:min(92vw,480px);text-align:left;transition:opacity .2s,transform .2s}
+#toast svg{width:22px;height:22px;flex-shrink:0}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.ok{background:#0b7a0b;color:#fff}
+#toast.erro{background:#c22f2f;color:#fff}
+@media (max-width:1023px){#toast{bottom:calc(var(--bottom-h) + 16px + env(safe-area-inset-bottom,0px))}}
+
+/* ---------- configuração da nuvem ---------- */
+.fb-status{padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2)}
+.fb-status-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:600;font-size:13px}
+.fb-status p{font-size:12.5px;color:var(--text-2)}
+.fb-sec{margin-top:20px}
+.fb-sec h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.fb-sec>p{font-size:12.5px;color:var(--text-3);margin-bottom:10px}
+.fb-guide{margin-top:20px;border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;font-size:13px}
+.fb-guide summary{cursor:pointer;font-weight:500}
+.fb-guide ol{padding-left:18px;margin-top:8px;display:flex;flex-direction:column;gap:6px;color:var(--text-2)}
+.fb-guide a{color:var(--accent-text)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--surface-3);padding:1px 5px;border-radius:4px}
+
+/* ---------- toque confortável no celular ---------- */
+@media (max-width:767px){
+  body{font-size:15px}
+  .input,.select{height:48px}
+  .btn{height:46px;font-size:15px}
+  .btn-sm{height:40px;font-size:14px}
+  .icon-btn{width:42px;height:42px}
+  .btn-cloud-status{height:42px}
+  .field>label,.label{font-size:14px}
+  .field .hint,.field .err{font-size:13px}
+  .seg button{height:40px;font-size:14px}
+  .ag-item{padding:12px}
+  .ag-nome{font-size:15px}.ag-sub{font-size:13px;white-space:normal}
+  .ag-date{width:48px;height:48px}
+  .perfil-opt{min-height:48px;font-size:14px}
+  .pw .input,.login-btn{height:50px}
+}
+@media (max-width:640px){.btn-cloud-status{width:42px}}
+@media (max-width:380px){.tb-title .logo{display:none}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.nav,.topbar,#toast{display:none!important}.app{display:block;padding:0}}
+
+/* ---------- acesso individual e LGPD ---------- */
+.login-error.info{color:var(--ok-text)}
+.login-links{display:flex;justify-content:center}
+.login-lgpd{font-size:12.5px;color:var(--text-3);line-height:1.5}
+.login-lgpd .btn-link-cloud{margin:0;display:inline}
+.prose{font-size:14px;color:var(--text-2);line-height:1.6}
+.prose p+p,.prose ul+p,.prose p+ul{margin-top:10px}
+.prose ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.prose h4{font-size:13.5px;font-weight:600;color:var(--text);margin:16px 0 2px}
+.prose h4:first-child{margin-top:0}
+.prose a{color:var(--accent-text)}
+.cpf-ver{margin:0 0 0 4px;font-size:12px}
+.nav-priv{font-size:12px;color:var(--text-3);text-align:left;padding:2px 8px}
+.nav-priv:hover{color:var(--accent-text);text-decoration:underline}
+
+/* ---------- marca (white label) ---------- */
+.logo.tem-img{background:#fff;padding:3px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--border)}
+.logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit;display:block}
+.login-brand .logo.tem-img{background:#fff}
+.login-orgao{display:block;font-size:13px;opacity:.88;margin-top:6px;line-height:1.35}
+.versao{font-size:11px;color:var(--text-3)}
+.ag-item:disabled{cursor:default;opacity:.75}
+.ag-item:disabled:hover{background:transparent}
+</style>
+</head>
+
+<body>
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C24 5 10 20 10 30.5a14 14 0 0 0 28 0C38 20 24 5 24 5Z" style="fill:var(--on-accent)"/><path d="M24 23v14M17 30h14" style="stroke:var(--accent)" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg></div>
+      <div>
+        <h1 class="mk-nome">VacIM</h1>
+        <small class="mk-orgao login-orgao hidden"></small>
+      </div>
+      <p class="mk-desc">Acompanhamento do calendário vacinal das crianças menores de 1 ano, por UBS e por ACS.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Aprazamento automático das próximas doses</li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Alertas de atraso por criança, ACS e UBS</li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Acesso individual, por UBS, conforme a LGPD</li>
+      </ul>
+    </div>
+    <div class="login-form">
+      <h2>Entrar</h2>
+      <p class="login-sub">Use o seu e-mail e a sua senha pessoal</p>
+      <div class="field">
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" class="input" type="email" inputmode="email" autocomplete="username" spellcheck="false" placeholder="seu.email@exemplo.com" onkeydown="if(event.key==='Enter')$('loginSenha').focus()">
+      </div>
+      <div class="field">
+        <label for="loginSenha">Senha</label>
+        <div class="pw">
+          <input id="loginSenha" class="input" type="password" placeholder="Sua senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')fazerLogin()">
+          <button type="button" onclick="toggleSenha()" aria-label="Mostrar ou ocultar a senha"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+      <div class="login-error" id="loginErro" role="alert"></div>
+      <button type="button" id="btnEntrar" class="btn btn-primary login-btn" onclick="fazerLogin()" disabled>Entrar</button>
+      <div class="login-links"><button type="button" class="btn-link-cloud" style="margin:0" onclick="esqueciSenha()">Esqueci minha senha</button></div>
+      <p class="login-lgpd">O acesso é individual e fica registrado. Os dados das crianças são protegidos pela LGPD (Lei nº 13.709/2018). <button type="button" class="btn-link-cloud" onclick="abrirPrivacidade()">Ler o aviso de privacidade</button></p>
+      <div class="login-cloud-bar">
+        <span class="cloud-dot status-conectando"></span>
+        <span id="txtLoginCloudStatus" class="cloud-text">Carregando...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="app" class="app hidden">
+  <nav class="nav" aria-label="Seções">
+    <div class="nav-brand"><span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C24 5 10 20 10 30.5a14 14 0 0 0 28 0C38 20 24 5 24 5Z" style="fill:var(--on-accent)"/><path d="M24 23v14M17 30h14" style="stroke:var(--accent)" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg></span><div><b class="mk-nome">VacIM</b><small class="mk-publico">Menores de 1 ano</small></div></div>
+    <button type="button" class="nav-btn active" data-aba="criancas" onclick="aba('criancas',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg></span><span>Crianças</span></button>
+    <button type="button" class="nav-btn" data-aba="agenda" onclick="aba('agenda',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Agenda</span></button>
+    <button type="button" class="nav-btn" data-aba="painel" onclick="aba('painel',this)"><span class="nav-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16V6"/></svg></span><span>Painel</span></button>
+    <div class="nav-foot"><button type="button" class="nav-help" onclick="abrirGuia(0)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Como usar o sistema</button><button type="button" class="nav-priv" onclick="abrirPrivacidade()">Aviso de privacidade (LGPD)</button><span id="navFoot"></span></div>
+  </nav>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="tb-title">
+        <span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C24 5 10 20 10 30.5a14 14 0 0 0 28 0C38 20 24 5 24 5Z" style="fill:var(--on-accent)"/><path d="M24 23v14M17 30h14" style="stroke:var(--accent)" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg></span>
+        <div style="min-width:0"><h1 id="pageTitle">Crianças</h1><p id="subtitulo">Acompanhamento · Menores de 1 ano</p></div>
+      </div>
+      <div class="tb-actions">
+        <button type="button" id="btnCloudStatus" class="btn-cloud-status status-offline" onclick="abrirStatusNuvem()" title="Conexão e acesso">
+          <span class="cloud-dot"></span><span id="txtCloudStatus" class="cloud-text">Desconectado</span>
+        </button>
+        <span class="perfil-badge" id="perfilBadge"></span>
+        <button type="button" id="btnEquipe" class="icon-btn hidden" onclick="abrirEquipe()" title="Equipe" aria-label="Gerenciar a equipe"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
+        <button type="button" class="icon-btn help-btn" onclick="abrirGuia(0)" title="Como usar" aria-label="Como usar o sistema"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
+        <button type="button" class="icon-btn" onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro ou escuro"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button type="button" class="icon-btn" onclick="fazerLogout()" title="Sair" aria-label="Sair do sistema"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===== Crianças ===== -->
+      <section id="sec-criancas">
+        <div class="page-head">
+          <p id="critSub">Toque em uma criança para abrir a caderneta e registrar as vacinas.</p>
+          <div class="page-actions"><button type="button" class="btn btn-primary" onclick="abrirCadastro()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nova criança</button></div>
+        </div>
+        <div class="stats" id="kpisCriancas"></div>
+        <p class="tip"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Toque em um quadro colorido para ver só aquele grupo.</span></p>
+        <div class="toolbar" id="toolbarCriancas">
+          <div class="search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="fBusca" class="input" type="search" placeholder="Buscar pelo nome ou CPF" oninput="renderLista()" aria-label="Buscar pelo nome ou CPF"></div>
+          <div class="sel-ic" id="wrapFUbs"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><select id="fUbs" class="select" onchange="popularAcs();renderLista()" aria-label="Filtrar por UBS"></select></div>
+          <div class="sel-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><select id="fAcs" class="select" onchange="renderLista()" aria-label="Filtrar por ACS"></select></div>
+          <div class="sel-ic" id="wrapFOrdem"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg><select id="fOrdem" class="select" onchange="renderLista()" aria-label="Ordenar lista">
+            <option value="prioridade">Atrasos primeiro</option>
+            <option value="proxima">Próxima vacina</option>
+            <option value="nome">Nome (A a Z)</option>
+            <option value="idade">Mais novas primeiro</option>
+          </select></div>
+          <input type="hidden" id="fStatus" value="">
+        </div>
+        <div class="cores" role="note" aria-label="O que significam as cores">
+          <span class="cor ok"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Em dia</span>
+          <span class="cor prox"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Vai vencer</span>
+          <span class="cor atr"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Atrasada</span>
+          <span class="cor fut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Ainda não</span>
+          <button type="button" class="cor-mais" onclick="abrirGuia(1)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Entenda as cores</button>
+        </div>
+        <div class="list-meta"><span id="listaInfo"></span></div>
+        <div id="listaCriancas"></div>
+      </section>
+
+      <!-- ===== Agenda ===== -->
+      <section id="sec-agenda" class="hidden">
+        <div class="stats" id="kpisAgenda"></div>
+        <div class="ag-bar">
+          <div class="sel-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><select id="aUbs" class="select" onchange="renderAgenda()" aria-label="Filtrar agenda por UBS"></select></div>
+          <span class="spacer"></span>
+          <div class="seg" role="group" aria-label="Modo de exibição">
+            <button type="button" id="agModoLista" onclick="setAgModo('lista')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Lista</button>
+            <button type="button" id="agModoCal" class="on" onclick="setAgModo('cal')"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendário</button>
+          </div>
+        </div>
+        <div id="agCalView" class="ag-layout">
+          <div class="card">
+            <div class="cal-top">
+              <button type="button" class="icon-btn" onclick="agNavMes(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <h3 id="agcalTitulo"></h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="agHoje()">Hoje</button>
+              <button type="button" class="icon-btn" onclick="agNavMes(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+            <div id="agcalGrid" class="cal"></div>
+            <div class="card-body" style="padding-top:0">
+              <span class="legend-inline" style="font-size:12px;color:var(--text-3)">
+                <span><i class="atr"></i>atrasada</span><span><i class="prox"></i>até 30 dias</span><span><i style="background:var(--agenda)"></i>depois</span>
+              </span>
+            </div>
+          </div>
+          <div class="card"><div class="card-body ag-side" id="agcalDetalhe"></div></div>
+        </div>
+        <div id="agListaView" class="card hidden"><div class="card-body" id="agLista"></div></div>
+      </section>
+
+      <!-- ===== Painel ===== -->
+      <section id="sec-painel" class="hidden">
+        <div class="page-head">
+          <div class="ag-bar" style="margin:0"><div class="sel-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg><select id="pUbs" class="select" onchange="renderPainel()" aria-label="Filtrar painel por UBS"></select></div></div>
+          <div class="page-actions"><button type="button" class="btn btn-secondary" onclick="exportarExcel()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exportar Excel</button></div>
+        </div>
+        <div class="stats" id="kpisPainel"></div>
+        <div class="charts">
+          <div class="card">
+            <div class="card-head"><div><h3 id="grafUbsTitulo">Cobertura por UBS</h3><p>Doses aplicadas sobre doses devidas até hoje</p></div></div>
+            <div class="card-body"><div class="chart" id="wrapGrafUbs"><canvas id="grafUbs" role="img" aria-label="Gráfico de cobertura"></canvas></div><details class="viz-table" id="tabUbs"></details></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Situação das doses</h3><p>Aplicadas, atrasadas e a vencer nos próximos 30 dias</p></div></div>
+            <div class="card-body"><div class="chart" style="height:220px"><canvas id="grafStatus" role="img" aria-label="Gráfico da situação das doses"></canvas></div><div class="viz-legend" id="legStatus"></div></div>
+          </div>
+          <div class="card wide">
+            <div class="card-head"><div><h3>Doses atrasadas por ACS</h3><p>Agentes com mais doses em atraso (até 10)</p></div></div>
+            <div class="card-body"><div class="chart" id="wrapGrafAcs"><canvas id="grafAcs" role="img" aria-label="Gráfico de doses atrasadas por ACS"></canvas></div><details class="viz-table" id="tabAcs"></details></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Pendências</h3><p id="pendSub">Crianças com dose atrasada</p></div></div>
+          <div class="table-wrap" id="tabelaPend"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script>
+const ICONS={"kids": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/>", "calCheck": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/><path d=\"m9 16 2 2 4-4\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M7 16v-5\"/><path d=\"M12 16V8\"/><path d=\"M17 16V6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/>", "plus": "<line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/>", "x": "<line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"/><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"/>", "chevR": "<polyline points=\"9 18 15 12 9 6\"/>", "chevL": "<polyline points=\"15 18 9 12 15 6\"/>", "edit": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z\"/>", "trash": "<polyline points=\"3 6 5 6 21 6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" y1=\"3\" x2=\"12\" y2=\"15\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>", "moon": "<path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><polyline points=\"16 17 21 12 16 7\"/><line x1=\"21\" y1=\"12\" x2=\"9\" y2=\"12\"/>", "eye": "<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "building": "<path d=\"M3 21h18\"/><path d=\"M5 21V7l8-4v18\"/><path d=\"M19 21V11l-6-4\"/>", "shield": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>", "check": "<polyline points=\"20 6 9 17 4 12\"/>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"/><line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"13\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/>", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>", "checkC": "<path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\"/><polyline points=\"22 4 12 14.01 9 11.01\"/>", "alertC": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/>", "syringe": "<path d=\"m18 2 4 4\"/><path d=\"m17 7 3-3\"/><path d=\"M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5\"/><path d=\"m9 11 4 4\"/><path d=\"m5 19-3 3\"/><path d=\"m14 4 6 6\"/>", "user": "<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "sort": "<path d=\"m3 16 4 4 4-4\"/><path d=\"M7 20V4\"/><path d=\"m21 8-4-4-4 4\"/><path d=\"M17 4v16\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"/>", "circle": "<circle cx=\"12\" cy=\"12\" r=\"8\"/>", "baby": "<path d=\"M9 12h.01\"/><path d=\"M15 12h.01\"/><path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/><path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "list": "<line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><line x1=\"3\" y1=\"6\" x2=\"3.01\" y2=\"6\"/><line x1=\"3\" y1=\"12\" x2=\"3.01\" y2=\"12\"/><line x1=\"3\" y1=\"18\" x2=\"3.01\" y2=\"18\"/>", "pointer": "<path d=\"M22 14a8 8 0 0 1-8 8\"/><path d=\"M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1\"/><path d=\"M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/>", "filter": "<polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\"/>"};
+/* =========================================================================
+   VacIM · Vacinação Infantil Municipal
+   MARCA (white label)
+   Tudo o que identifica a secretaria vem do config.json, bloco "marca" e
+   "orgao". O código não tem nome de município, logo nem cor fixos.
+   ========================================================================= */
+const VERSAO_APP='1.0.0';
+const MARCA_PADRAO={
+  nomeSistema:'VacIM',
+  publico:'Menores de 1 ano',
+  descricao:'Acompanhamento do calendário vacinal das crianças menores de 1 ano, por UBS e por ACS.',
+  corPrimaria:'#2a78d6',
+  logo:'',
+  rotuloCoordenacao:'Coordenação de Imunização'
+};
+let MARCA=Object.assign({},MARCA_PADRAO);
+
+function hexParaRgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'').trim());if(!m)return null;const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];}
+function rgbParaHex(r){return '#'+r.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');}
+function misturar(a,b,t){return a.map((v,i)=>v*(1-t)+b[i]*t);}
+function luminancia(r){const c=r.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function contraste(a,b){const la=luminancia(a),lb=luminancia(b);return (Math.max(la,lb)+.05)/(Math.min(la,lb)+.05);}
+const BRANCO=[255,255,255],PRETO=[0,0,0],TINTA=[16,24,40];
+
+/* Gera as variáveis de cor a partir de uma única cor principal. */
+function paletaDaMarca(hex){
+  const c=hexParaRgb(hex)||hexParaRgb(MARCA_PADRAO.corPrimaria);
+  const sobre=contraste(c,BRANCO)>=4.5?'#ffffff':rgbParaHex(TINTA);
+  // texto da cor sobre fundo claro precisa de contraste 4.5:1
+  let txt=c,t=0;while(contraste(txt,BRANCO)<4.5&&t<.9){t+=.05;txt=misturar(c,PRETO,t);}
+  let txtEsc=misturar(c,BRANCO,.45),t2=.45;while(contraste(txtEsc,[19,22,28])<4.5&&t2<.9){t2+=.05;txtEsc=misturar(c,BRANCO,t2);}
+  const [r,g,b]=c;
+  return {
+    claro:`--accent:${rgbParaHex(c)};--accent-hover:${rgbParaHex(misturar(c,PRETO,.15))};--accent-soft:${rgbParaHex(misturar(c,BRANCO,.92))};--accent-text:${rgbParaHex(txt)};--on-accent:${sobre};--focus:0 0 0 3px rgba(${r},${g},${b},.35);`,
+    escuro:`--accent:${rgbParaHex(c)};--accent-hover:${rgbParaHex(misturar(c,BRANCO,.18))};--accent-soft:rgba(${r},${g},${b},.16);--accent-text:${rgbParaHex(txtEsc)};--on-accent:${sobre};--focus:0 0 0 3px rgba(${r},${g},${b},.45);`
+  };
+}
+
+/* Aceita só imagem do próprio site (caminho relativo) ou imagem embutida. */
+function logoSegura(v){
+  v=String(v||'').trim();if(!v)return '';
+  if(/^data:image\/(png|jpeg|webp|svg\+xml);base64,[a-z0-9+/=]+$/i.test(v))return v;
+  if(/^[a-z0-9_\-./]+\.(png|jpe?g|webp|svg)$/i.test(v)&&v.indexOf('..')<0&&v.charAt(0)!=='/')return v;
+  console.warn('Logo ignorada: use um arquivo dentro de public/ (ex.: marca/logo.png).');
+  return '';
+}
+
+function aplicarMarca(cfg){
+  const m=Object.assign({},MARCA_PADRAO);
+  const vem=(cfg&&cfg.marca)||{};
+  ['nomeSistema','publico','descricao','rotuloCoordenacao'].forEach(k=>{if(typeof vem[k]==='string'&&vem[k].trim())m[k]=vem[k].trim().slice(0,160);});
+  if(hexParaRgb(vem.corPrimaria))m.corPrimaria=vem.corPrimaria.trim();
+  m.logo=logoSegura(vem.logo);
+  MARCA=m;
+  const org=(cfg&&cfg.orgao)||{};
+  const jaTem=org.municipio&&org.nome&&semAcento(org.nome).toLowerCase().includes(semAcento(org.municipio).toLowerCase());
+  const local=[jaTem?'':org.municipio,org.uf].filter(Boolean).join(' · ');
+
+  // cores
+  const p=paletaDaMarca(m.corPrimaria);
+  let st=$('marcaCss');if(!st){st=document.createElement('style');st.id='marcaCss';document.head.appendChild(st);}
+  st.textContent=`:root{${p.claro}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${p.escuro}}}:root[data-theme="dark"]{${p.escuro}}`;
+
+  // textos
+  document.querySelectorAll('.mk-nome').forEach(el=>el.textContent=m.nomeSistema);
+  document.querySelectorAll('.mk-publico').forEach(el=>el.textContent=m.publico);
+  document.querySelectorAll('.mk-desc').forEach(el=>el.textContent=m.descricao);
+  document.querySelectorAll('.mk-orgao').forEach(el=>{el.textContent=[org.nome,local].filter(Boolean).join(' · ');el.classList.toggle('hidden',!org.nome&&!local);});
+  document.title=m.nomeSistema+(org.municipio?' · '+org.municipio:'');
+  const sub=$('subtitulo');if(sub&&!usuarioAtual)sub.textContent='Acompanhamento · '+m.publico;
+
+  // logo
+  document.querySelectorAll('.logo').forEach(el=>{
+    if(m.logo){el.classList.add('tem-img');el.innerHTML='';const img=document.createElement('img');img.src=m.logo;img.alt='';img.onerror=()=>{el.classList.remove('tem-img');el.innerHTML=LOGO_PADRAO;};el.appendChild(img);}
+    else{el.classList.remove('tem-img');el.innerHTML=LOGO_PADRAO;}
+  });
+  let fav=document.querySelector('link[rel="icon"]');
+  if(!fav){fav=document.createElement('link');fav.rel='icon';document.head.appendChild(fav);}
+  fav.href=m.logo||('data:image/svg+xml;base64,'+btoa(LOGO_FAVICON(m.corPrimaria)));
+}
+const LOGO_PADRAO='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C24 5 10 20 10 30.5a14 14 0 0 0 28 0C38 20 24 5 24 5Z" style="fill:var(--on-accent)"/><path d="M24 23v14M17 30h14" style="stroke:var(--accent)" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>';
+function LOGO_FAVICON(cor){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="${cor}"/><path d="M24 7C24 7 12 20 12 29.5a12 12 0 0 0 24 0C36 20 24 7 24 7Z" fill="#fff"/><path d="M24 23v12M18 29h12" stroke="${cor}" stroke-width="3.2" stroke-linecap="round"/></svg>`;}
+
+/* =========================================================================
+   NUVEM E ACESSO (Firebase Authentication + Cloud Firestore)
+
+   - Nenhuma credencial fica neste arquivo. As chaves do projeto vêm do
+     config.json, gerado no deploy a partir de variáveis de ambiente.
+   - Cada pessoa entra com o próprio e-mail e senha (Firebase Authentication).
+     O perfil (coordenação ou UBS) vem do cadastro em "usuarios/{uid}".
+   - Quem pode ler e gravar o quê é decidido pelas regras do Firestore
+     (arquivo firestore.rules), não por este código.
+   - Os dados das crianças ficam só na memória da aba aberta. Nada é gravado
+     em localStorage, IndexedDB ou cache do navegador.
+   ========================================================================= */
+const COL_CRIANCAS='vacinacao_criancas';
+const COL_USUARIOS='usuarios';
+const COL_AUDITORIA='auditoria';
+const TERMO_VERSAO='2026-12';
+const INATIVIDADE_MIN=15;
+
+let APP_CFG=null;
+let fbAuth=null, fbDb=null, fbUnsubscribe=null;
+let fbStatus='offline', fbUltimoErro='', fbUltimaSinc=null;
+let usuarioAtual=null;   // {uid,email,nome,perfil,ubs,prefs,termoVersao}
+let avisoLogin='';       // mensagem a mostrar na tela de login após sair
+
+async function carregarConfig(){
+  const r=await fetch('config.json',{cache:'no-store',credentials:'same-origin'});
+  if(!r.ok)throw new Error('config.json não encontrado ('+r.status+')');
+  const cfg=await r.json();
+  const fb=cfg&&cfg.firebase;
+  if(!fb||!fb.apiKey||!fb.projectId||!fb.authDomain)throw new Error('config.json incompleto (apiKey, authDomain e projectId são obrigatórios)');
+  return cfg;
+}
+
+function atualizarStatusNuvem(status,mensagem){
+  fbStatus=status;
+  if(status==='erro')fbUltimoErro=mensagem||'Erro desconhecido';
+  const label={conectado:'Sincronizado',conectando:'Conectando...',erro:'Erro de conexão'}[status]||'Desconectado';
+  const btn=$('btnCloudStatus'),txt=$('txtCloudStatus'),txtLogin=$('txtLoginCloudStatus');
+  if(btn){btn.className='btn-cloud-status status-'+status;btn.title=mensagem||label;}
+  if(txt)txt.textContent=label;
+  if(txtLogin){
+    txtLogin.textContent=status==='erro'?label:(fbAuth?'Pronto para entrar':'Carregando...');
+    const dot=txtLogin.previousElementSibling;
+    if(dot&&dot.classList.contains('cloud-dot'))dot.className='cloud-dot status-'+(status==='erro'?'erro':(fbAuth?'conectado':'conectando'));
+  }
+}
+
+function traduzErro(err){
+  const c=err&&err.code||'';
+  if(c==='permission-denied'||c==='firestore/permission-denied')return 'sem permissão para esta ação. Confira seu acesso com a coordenação.';
+  if(c==='unavailable'||c==='firestore/unavailable')return 'sem conexão com a internet.';
+  if(c==='unauthenticated')return 'sua sessão expirou. Entre de novo.';
+  return (err&&err.message)||'erro desconhecido';
+}
+function traduzErroAuth(err){
+  const c=err&&err.code||'';
+  if(c==='auth/invalid-email')return 'E-mail inválido.';
+  if(c==='auth/user-disabled')return 'Este usuário está desativado. Procure a coordenação.';
+  if(c==='auth/too-many-requests')return 'Muitas tentativas. Aguarde alguns minutos e tente de novo.';
+  if(c==='auth/network-request-failed')return 'Sem conexão com a internet.';
+  if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-login-credentials')return 'E-mail ou senha incorretos.';
+  return 'Não foi possível entrar. Tente de novo.';
+}
+function mostrarErroLogin(msg,tipo){
+  const el=$('loginErro');if(!el)return;
+  el.textContent=msg||'';el.classList.toggle('info',tipo==='info');
+}
+function bloquearLogin(on){const b=$('btnEntrar');if(b)b.disabled=!!on;}
+
+async function inicializarFirebase(){
+  bloquearLogin(true);
+  try{APP_CFG=await carregarConfig();aplicarMarca(APP_CFG);}
+  catch(err){
+    console.error(err);
+    atualizarStatusNuvem('erro','Configuração ausente: '+err.message);
+    mostrarErroLogin('O sistema está sem configuração. Avise a coordenação (arquivo config.json).');
+    return;
+  }
+  if(typeof firebase==='undefined'||!firebase.auth||!firebase.firestore){
+    atualizarStatusNuvem('erro','Bibliotecas do Firebase não carregaram');
+    mostrarErroLogin('Não foi possível carregar o sistema. Confira a internet e recarregue a página.');
+    return;
+  }
+  try{
+    firebase.initializeApp(APP_CFG.firebase);
+    fbAuth=firebase.auth();
+    fbDb=firebase.firestore();
+    // Sessão só na aba atual: fechou a aba, saiu do sistema (computadores compartilhados).
+    await fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+  }catch(err){
+    console.error(err);
+    atualizarStatusNuvem('erro','Falha ao iniciar: '+err.message);
+    mostrarErroLogin('Não foi possível iniciar o sistema. Recarregue a página.');
+    return;
+  }
+  atualizarStatusNuvem('offline','Aguardando login');
+  bloquearLogin(false);
+  fbAuth.onAuthStateChanged(onAuthMudou);
+}
+
+async function onAuthMudou(user){
+  pararSincronizacao();
+  if(!user){encerrarSessaoLocal();return;}
+  try{
+    const snap=await fbDb.collection(COL_USUARIOS).doc(user.uid).get();
+    const u=snap.exists?snap.data():null;
+    const valido=u&&u.ativo===true&&(u.perfil==='coord'||(u.perfil==='ubs'&&u.ubs));
+    if(!valido){
+      avisoLogin='Seu usuário ainda não foi liberado. Peça à coordenação para ativar o acesso.';
+      await fbAuth.signOut();
+      return;
+    }
+    usuarioAtual={uid:user.uid,email:user.email||'',nome:u.nome||user.email||'',perfil:u.perfil,
+      ubs:u.perfil==='ubs'?u.ubs:null,prefs:Object.assign({},u.prefs||{}),termoVersao:u.termoVersao||null};
+    perfilAtual={nome:u.perfil==='coord'?MARCA.rotuloCoordenacao:u.ubs,ubs:usuarioAtual.ubs,tipo:u.perfil};
+    aplicarTema(usuarioAtual.prefs.tema);
+    if(usuarioAtual.termoVersao!==TERMO_VERSAO){abrirTermo();return;}
+    iniciarSessao();
+  }catch(err){
+    console.error(err);
+    avisoLogin='Não foi possível validar seu acesso: '+traduzErro(err);
+    try{await fbAuth.signOut();}catch(e){}
+  }
+}
+
+async function fazerLogin(){
+  const email=($('loginEmail').value||'').trim();
+  const senha=$('loginSenha').value||'';
+  if(!email){mostrarErroLogin('Digite seu e-mail.');$('loginEmail').focus();return;}
+  if(!senha){mostrarErroLogin('Digite sua senha.');$('loginSenha').focus();return;}
+  if(!fbAuth){mostrarErroLogin('O sistema ainda está carregando. Aguarde um instante.');return;}
+  mostrarErroLogin('');bloquearLogin(true);
+  try{
+    await fbAuth.signInWithEmailAndPassword(email,senha);
+    $('loginSenha').value='';
+  }catch(err){
+    mostrarErroLogin(traduzErroAuth(err));
+    $('loginSenha').select();
+  }finally{bloquearLogin(false);}
+}
+
+async function esqueciSenha(){
+  const email=($('loginEmail').value||'').trim();
+  if(!email){mostrarErroLogin('Digite seu e-mail no campo acima e toque de novo em "Esqueci minha senha".');$('loginEmail').focus();return;}
+  if(!fbAuth)return;
+  try{await fbAuth.sendPasswordResetEmail(email);}catch(e){console.warn(e);}
+  // mesma resposta sempre, para não revelar quais e-mails estão cadastrados
+  mostrarErroLogin('Se este e-mail estiver cadastrado, chegará um link para criar uma nova senha.','info');
+}
+
+async function fazerLogout(motivo){
+  if(usuarioAtual){
+    // espera o registro de saída por no máximo 1,5 s
+    await Promise.race([auditar('logout',motivo?{detalhe:motivo}:null),new Promise(r=>setTimeout(r,1500))]);
+  }
+  if(motivo==='inatividade')avisoLogin='Sessão encerrada após '+INATIVIDADE_MIN+' minutos sem uso.';
+  try{if(fbAuth)await fbAuth.signOut();}catch(e){console.warn(e);}
+  if(!fbAuth)encerrarSessaoLocal();
+}
+
+/* Apaga da memória e da tela tudo o que era da sessão anterior. */
+function encerrarSessaoLocal(){
+  pararSincronizacao();
+  clearTimeout(inatT);
+  dados=[];equipeLista=[];usuarioAtual=null;perfilAtual=null;const be=$('btnEquipe');if(be)be.classList.add('hidden');cadAtual=null;painelDados=null;agItens=[];agEventos={};agSel=null;
+  Object.values(charts).forEach(c=>c&&c.destroy());charts={};
+  fecharModal();
+  const g=$('guia');if(g)g.remove();
+  ['listaCriancas','kpisCriancas','listaInfo','kpisAgenda','agcalGrid','agcalDetalhe','agLista','kpisPainel','tabelaPend','tabUbs','tabAcs','legStatus','perfilBadge','navFoot'].forEach(id=>{const el=$(id);if(el)el.innerHTML='';});
+  ['fBusca','fStatus'].forEach(id=>{const el=$(id);if(el)el.value='';});
+  aplicarTema(null);aplicarMarca(APP_CFG);
+  const s=$('loginSenha');if(s){s.value='';s.type='password';}
+  mostrarApp(false);
+  mostrarErroLogin(avisoLogin,avisoLogin.indexOf('encerrada')>=0?'info':'');avisoLogin='';
+  if(fbAuth)atualizarStatusNuvem('offline','Aguardando login');
+}
+
+/* ----- sincronização em tempo real ----- */
+function iniciarSincronizacao(){
+  pararSincronizacao();
+  let q=fbDb.collection(COL_CRIANCAS);
+  // usuário de UBS só consulta a própria UBS (as regras do Firestore exigem isso)
+  if(perfilAtual.tipo==='ubs')q=q.where('ubs','==',perfilAtual.ubs);
+  atualizarStatusNuvem('conectando','Carregando dados...');
+  fbUnsubscribe=q.onSnapshot(snap=>{
+    const lista=[];
+    snap.forEach(doc=>{
+      if(doc.id.charAt(0)==='_')return; // documentos de controle antigos
+      const item=doc.data();item.id=doc.id;
+      if(!item.doses||typeof item.doses!=='object')item.doses={};
+      lista.push(item);
+    });
+    lista.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+    dados=lista;fbUltimaSinc=new Date();
+    atualizarStatusNuvem('conectado','Sincronizado: '+plural(dados.length,'criança','crianças'));
+    popularFiltros();renderLista();atualizarVisiveis();
+  },err=>{
+    console.error('Firestore:',err);
+    atualizarStatusNuvem('erro','Falha na sincronização: '+traduzErro(err));
+    toast('Falha ao carregar os dados: '+traduzErro(err),'erro');
+  });
+}
+function pararSincronizacao(){if(fbUnsubscribe){fbUnsubscribe();fbUnsubscribe=null;}}
+
+/* ----- gravação ----- */
+const CAMPOS_CRIANCA=['id','nome','cpf','nasc','acs','ubs','doses'];
+function docParaSalvar(c,novo){
+  const out={};
+  CAMPOS_CRIANCA.forEach(k=>{out[k]=k==='doses'?Object.assign({},c.doses||{}):String(c[k]==null?'':c[k]);});
+  const ts=firebase.firestore.FieldValue.serverTimestamp();
+  if(novo){out.criadoEm=ts;out.criadoPor=usuarioAtual.uid;}
+  out.atualizadoEm=ts;out.atualizadoPor=usuarioAtual.uid;
+  return out;
+}
+/* Cadastro novo: set. Edição: update, que troca o mapa "doses" inteiro
+   (assim uma dose apagada também some da nuvem) e preserva quem cadastrou. */
+function fbSalvarCrianca(c,novo){
+  if(!fbDb||!usuarioAtual){toast('Sem conexão com a nuvem. Nada foi salvo.','erro');return Promise.resolve(false);}
+  const ref=fbDb.collection(COL_CRIANCAS).doc(c.id);
+  return (novo?ref.set(docParaSalvar(c,true)):ref.update(docParaSalvar(c,false)))
+    .then(()=>true)
+    .catch(err=>{console.error(err);toast('Não foi possível salvar: '+traduzErro(err),'erro');return false;});
+}
+function fbExcluirCrianca(id){
+  if(!fbDb||!usuarioAtual)return Promise.resolve(false);
+  return fbDb.collection(COL_CRIANCAS).doc(id).delete()
+    .then(()=>true)
+    .catch(err=>{console.error(err);toast('Não foi possível excluir: '+traduzErro(err),'erro');return false;});
+}
+
+/* ----- registro das operações (LGPD art. 37) -----
+   Guarda quem fez, o quê e quando. Não guarda nome nem CPF da criança,
+   só o código interno do registro. */
+function auditar(acao,extra){
+  if(!fbDb||!usuarioAtual)return Promise.resolve();
+  const reg={uid:usuarioAtual.uid,email:usuarioAtual.email,perfil:usuarioAtual.perfil,ubs:usuarioAtual.ubs||'',
+    acao:acao,em:firebase.firestore.FieldValue.serverTimestamp()};
+  if(extra&&extra.criancaId)reg.criancaId=String(extra.criancaId);
+  if(extra&&extra.detalhe)reg.detalhe=String(extra.detalhe).slice(0,200);
+  return fbDb.collection(COL_AUDITORIA).add(reg).catch(e=>console.warn('Auditoria não registrada:',e));
+}
+
+/* ----- preferências do usuário (ficam no cadastro dele, não no aparelho) ----- */
+function salvarPref(chave,valor){
+  if(!usuarioAtual||!fbDb)return;
+  usuarioAtual.prefs[chave]=valor;
+  fbDb.collection(COL_USUARIOS).doc(usuarioAtual.uid).update({['prefs.'+chave]:valor}).catch(e=>console.warn('Preferência não salva:',e));
+}
+
+/* ----- encerramento por inatividade ----- */
+let inatT=null,inatUltimo=0;
+function reiniciarInatividade(){
+  if(!usuarioAtual)return;
+  const agora=Date.now();if(agora-inatUltimo<5000)return;inatUltimo=agora;
+  clearTimeout(inatT);
+  inatT=setTimeout(()=>{if(usuarioAtual)fazerLogout('inatividade');},INATIVIDADE_MIN*60000);
+}
+['click','keydown','touchstart','scroll','mousemove'].forEach(ev=>window.addEventListener(ev,reiniciarInatividade,{passive:true}));
+
+/* ----- máscara de CPF / CNS para exibição ----- */
+function mascararCpf(doc){
+  const d=String(doc||'').replace(/\D/g,'');
+  if(!d)return '';
+  if(d.length===11)return '***.'+d.slice(3,6)+'.'+d.slice(6,9)+'-**';
+  if(d.length===15)return '*** '+d.slice(3,7)+' '+d.slice(7,11)+' ****';
+  return '••••'+d.slice(-3);
+}
+function mostrarCpf(id){
+  const c=dados.find(x=>x.id===id);const el=$('cpfCad');if(!c||!el)return;
+  el.textContent=c.cpf;const b=$('cpfCadBtn');if(b)b.remove();
+  auditar('ver_cpf',{criancaId:id});
+}
+
+/* ----- importação única da base antiga (só coordenação) ----- */
+const ID_OK=/^[A-Za-z0-9_-]{1,64}$/;
+const DATA_OK=/^\d{4}-\d{2}-\d{2}$/;
+function abrirImportacao(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='application/json,.json';
+  inp.onchange=()=>{const f=inp.files&&inp.files[0];if(f)importarBase(f);};
+  inp.click();
+}
+async function importarBase(arquivo){
+  if(!perfilAtual||perfilAtual.tipo!=='coord'){toast('Só a coordenação pode importar.','erro');return;}
+  let lista;
+  try{lista=JSON.parse(await arquivo.text());}catch(e){toast('Arquivo inválido: não é um JSON.','erro');return;}
+  if(!Array.isArray(lista)){toast('Arquivo inválido: esperava uma lista de crianças.','erro');return;}
+  const existentes=new Set(dados.map(c=>c.id));
+  const validos=[];let ignorados=0;
+  lista.forEach(c=>{
+    if(!c||!ID_OK.test(String(c.id||''))||!c.nome||!c.ubs||!DATA_OK.test(String(c.nasc||''))){ignorados++;return;}
+    if(existentes.has(c.id)){ignorados++;return;}
+    const doses={};Object.entries(c.doses||{}).forEach(([k,v])=>{if(SCHED.some(d=>d.k===k)&&DATA_OK.test(String(v)))doses[k]=String(v);});
+    validos.push({id:String(c.id),nome:String(c.nome).slice(0,150),cpf:String(c.cpf||'').slice(0,20),nasc:c.nasc,acs:String(c.acs||'').slice(0,100),ubs:String(c.ubs),doses});
+  });
+  if(!validos.length){toast('Nada para importar ('+ignorados+' registro(s) já existentes ou inválidos).','erro');return;}
+  if(!confirm('Importar '+plural(validos.length,'criança','crianças')+' para a nuvem? '+ignorados+' registro(s) serão ignorados por já existirem ou estarem incompletos.'))return;
+  try{
+    for(let i=0;i<validos.length;i+=400){
+      const batch=fbDb.batch();
+      validos.slice(i,i+400).forEach(c=>batch.set(fbDb.collection(COL_CRIANCAS).doc(c.id),docParaSalvar(c,true)));
+      await batch.commit();
+    }
+    auditar('importar_base',{detalhe:validos.length+' registros'});
+    toast(plural(validos.length,'criança importada','crianças importadas')+'. Apague o arquivo do computador.','ok');
+    fecharModal();
+  }catch(err){console.error(err);toast('Falha na importação: '+traduzErro(err),'erro');}
+}
+
+
+/* ===== Controle de acesso =====
+   Perfil e UBS vêm do cadastro do usuário (coleção "usuarios").
+   A restrição de verdade fica nas regras do Firestore; o filtro abaixo
+   só organiza a tela. */
+let perfilAtual=null;
+
+function dadosFiltrados(){
+  if(!perfilAtual)return [];
+  if(perfilAtual.tipo==='coord')return dados;
+  return dados.filter(c=>c.ubs===perfilAtual.ubs);
+}
+
+function toggleSenha(){
+  const inp=document.getElementById('loginSenha');
+  inp.type=inp.type==='password'?'text':'password';
+}
+
+
+/* ===== Esquema vacinal (0 a 12 meses) ===== */
+const SCHED=[
+ {k:'bcg',vac:'BCG',dose:'Dose única',mes:0},
+ {k:'hepb',vac:'Hepatite B',dose:'Ao nascer',mes:0},
+ {k:'penta1',vac:'Penta (DTP+Hib+HB)',dose:'1ª dose',mes:2},
+ {k:'vip1',vac:'VIP (Pólio inativada)',dose:'1ª dose',mes:2},
+ {k:'pneumo1',vac:'Pneumocócica 10',dose:'1ª dose',mes:2},
+ {k:'rota1',vac:'Rotavírus',dose:'1ª dose',mes:2},
+ {k:'meningo1',vac:'Meningocócica C',dose:'1ª dose',mes:3},
+ {k:'penta2',vac:'Penta (DTP+Hib+HB)',dose:'2ª dose',mes:4},
+ {k:'vip2',vac:'VIP (Pólio inativada)',dose:'2ª dose',mes:4},
+ {k:'pneumo2',vac:'Pneumocócica 10',dose:'2ª dose',mes:4},
+ {k:'rota2',vac:'Rotavírus',dose:'2ª dose',mes:4},
+ {k:'meningo2',vac:'Meningocócica C',dose:'2ª dose',mes:5},
+ {k:'penta3',vac:'Penta (DTP+Hib+HB)',dose:'3ª dose',mes:6},
+ {k:'vip3',vac:'VIP (Pólio inativada)',dose:'3ª dose',mes:6},
+ {k:'influenza',vac:'Influenza',dose:'Campanha anual',mes:6},
+ {k:'fa',vac:'Febre Amarela',dose:'Dose inicial',mes:9},
+ {k:'tv1',vac:'Tríplice Viral (SCR)',dose:'1ª dose',mes:12},
+ {k:'pneumoR',vac:'Pneumocócica 10',dose:'Reforço',mes:12},
+ {k:'meningoACWY',vac:'Meningocócica ACWY',dose:'Reforço',mes:12},
+];
+const MARCOS=[
+ {mes:0,nome:'Ao nascer'},{mes:2,nome:'2 meses'},{mes:3,nome:'3 meses'},{mes:4,nome:'4 meses'},
+ {mes:5,nome:'5 meses'},{mes:6,nome:'6 meses'},{mes:9,nome:'9 meses'},{mes:12,nome:'12 meses (1 ano)'}
+];
+const GRACA=0; // sem tolerância: passou da data prevista, já conta como atraso
+
+/* ===== Estado =====
+   Os dados ficam só em memória, nesta aba. A fonte é sempre o Firestore. */
+let dados=[];
+function novaId(){
+  const a=new Uint8Array(8);crypto.getRandomValues(a);
+  return 'c_'+Date.now().toString(36)+'_'+Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/* ===== Datas ===== */
+const HOJE=new Date(); HOJE.setHours(0,0,0,0);
+function addMeses(iso,n){const d=new Date(iso+'T00:00:00');const dia=d.getDate();d.setMonth(d.getMonth()+n);if(d.getDate()<dia)d.setDate(0);return d;}
+function diasEntre(a,b){return Math.round((a-b)/86400000);}
+function fmt(iso){if(!iso)return '—';const d=new Date(iso+'T00:00:00');return d.toLocaleDateString('pt-BR');}
+function idadeMeses(nasc){if(!nasc)return null;const d=new Date(nasc+'T00:00:00');let m=(HOJE.getFullYear()-d.getFullYear())*12+(HOJE.getMonth()-d.getMonth());if(HOJE.getDate()<d.getDate())m--;return m;}
+function idadeTxt(nasc){const m=idadeMeses(nasc);if(m==null)return '—';if(m<1)return diasEntre(HOJE,new Date(nasc+'T00:00:00'))+' dias';if(m<24)return m+(m===1?' mês':' meses');return Math.floor(m/12)+' anos';}
+
+/* ===== Status de dose ===== */
+// retorna {st:'ap'|'at'|'pr'|'fu', venc:Date, data:iso|null}
+/* Intervalo entre doses da mesma série.
+   Para trocar o padrão (ex.: usar o intervalo MÍNIMO de 30 dias para recuperar
+   atraso mais rápido), altere o valor "dias" abaixo. */
+const INTERVALO_PADRAO=60;
+const SERIE_ANT={
+  penta2:{ant:'penta1',dias:INTERVALO_PADRAO},
+  penta3:{ant:'penta2',dias:INTERVALO_PADRAO},
+  vip2:{ant:'vip1',dias:INTERVALO_PADRAO},
+  vip3:{ant:'vip2',dias:INTERVALO_PADRAO},
+  pneumo2:{ant:'pneumo1',dias:INTERVALO_PADRAO},
+  pneumoR:{ant:'pneumo2',dias:INTERVALO_PADRAO},
+  rota2:{ant:'rota1',dias:INTERVALO_PADRAO},
+  meningo2:{ant:'meningo1',dias:INTERVALO_PADRAO},
+  meningoACWY:{ant:'meningo2',dias:INTERVALO_PADRAO}
+};
+function addDias(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);d.setHours(0,0,0,0);return d;}
+/* Data em que a dose fica devida: a MAIS TARDE entre a idade do calendário e
+   o intervalo desde a dose anterior. Se a dose anterior ainda não foi aplicada,
+   a dose fica "aguardando" (não pode ser cobrada como atrasada). */
+/* Uma data de dose é VÁLIDA quando existe, é uma data real, não é anterior ao
+   nascimento e não é anterior à dose anterior da mesma série. Datas inválidas
+   (erros de digitação) NÃO contam como aplicadas: a dose volta a ser cobrada
+   como devida no painel e na agenda e fica sinalizada na caderneta. */
+function doseValida(c,k){
+  const val=c&&c.doses&&c.doses[k];
+  if(!val)return false;
+  const dd=new Date(val+'T00:00:00');
+  if(isNaN(+dd))return false;
+  if(c.nasc){const n=new Date(c.nasc+'T00:00:00');if(!isNaN(+n)&&dd<n)return false;}
+  const rel=SERIE_ANT[k];
+  if(rel){const ant=c.doses&&c.doses[rel.ant];if(ant){const da=new Date(ant+'T00:00:00');if(!isNaN(+da)&&dd<da)return false;}}
+  return true;
+}
+function vencDose(c,d){
+  if(!c.nasc)return {venc:null,bloqueada:false,ajustada:false};
+  const base=addMeses(c.nasc,d.mes);
+  const rel=SERIE_ANT[d.k];
+  if(!rel)return {venc:base,bloqueada:false,ajustada:false};
+  const antData=doseValida(c,rel.ant)?c.doses[rel.ant]:null;
+  if(!antData)return {venc:base,bloqueada:true,ajustada:false};
+  const min=addDias(antData,rel.dias);
+  if(min>base)return {venc:min,bloqueada:false,ajustada:true,intervalo:rel.dias};
+  return {venc:base,bloqueada:false,ajustada:false};
+}
+function statusDose(c,d){
+  const raw=c.doses&&c.doses[d.k];
+  const ap=doseValida(c,d.k)?raw:null;      // só conta como aplicada se a data for válida
+  const invalida=!!raw&&!ap;                // tem data preenchida, mas inválida
+  const v=vencDose(c,d);
+  const venc=v.venc;
+  if(ap)return {st:'ap',venc,data:ap,ajustada:v.ajustada,invalida:false,raw};
+  if(!venc)return {st:'fu',venc:null,data:null,invalida,raw};
+  if(v.bloqueada)return {st:'ag',venc,data:null,bloqueada:true,invalida,raw};
+  const dd=diasEntre(HOJE,venc); // >0 = já passou
+  if(dd>GRACA)return {st:'at',venc,data:null,ajustada:v.ajustada,invalida,raw};
+  if(dd>=-30)return {st:'pr',venc,data:null,ajustada:v.ajustada,invalida,raw};
+  return {st:'fu',venc,data:null,ajustada:v.ajustada,invalida,raw};
+}
+// resumo por criança
+function resumo(c){
+  let aplicadas=0,devidas=0,atrasadas=0,proximas=0,totalAt=[];
+  SCHED.forEach(d=>{
+    const s=statusDose(c,d);
+    if(s.st==='ap'){aplicadas++;devidas++;}
+    else if(s.st==='at'){devidas++;atrasadas++;totalAt.push(d);}
+    else if(s.st==='pr'){proximas++;}
+  });
+  const cob=devidas?Math.round(aplicadas/devidas*100):100;
+  let situacao= atrasadas>0?'atr': (proximas>0?'prox':'ok');
+  return {aplicadas,devidas,atrasadas,proximas,cob,situacao,dosesAtrasadas:totalAt};
+}
+
+/* ===== Próxima vacina prevista ===== */
+const CAL_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+function proximaVacina(c){
+  if(!c.nasc)return null;
+  let bestT=null;
+  SCHED.forEach(d=>{if(c.doses&&c.doses[d.k])return;const v=vencDose(c,d);if(!v.venc||v.bloqueada)return;const t=+v.venc;if(bestT===null||t<bestT)bestT=t;});
+  if(bestT===null)return null;
+  const venc=new Date(bestT);
+  const doses=SCHED.filter(d=>{if(c.doses&&c.doses[d.k])return false;const v=vencDose(c,d);return v.venc&&!v.bloqueada&&+v.venc===bestT;});
+  const dias=diasEntre(venc,HOJE);
+  return {venc,doses,dias};
+}
+function proxClasse(dias){if(dias<-GRACA)return 'atr';if(dias<=30)return 'prox';return 'fut';}
+function proxQuando(dias){
+  if(dias<-GRACA)return 'atrasada há '+(-dias)+(dias===-1?' dia':' dias');
+  if(dias<0)return 'venceu há '+(-dias)+(dias===-1?' dia':' dias');
+  if(dias===0)return 'hoje';
+  if(dias===1)return 'amanhã';
+  if(dias<=30)return 'em '+dias+' dias';
+  return null;
+}
+function proxVacNomes(doses){return doses.map(d=>d.vac.split(' ')[0]).filter((v,i,a)=>a.indexOf(v)===i).join(', ');}
+
+/* ===== UI helpers ===== */
+function $(id){return document.getElementById(id);}
+function esc(s){const d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
+function iniciais(n){const p=String(n||'').trim().split(/\s+/).filter(Boolean);return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase();}
+function nomeCurto(n){const p=String(n||'').trim().split(/\s+/).filter(Boolean);if(!p.length)return '—';return p.length<=2?p.join(' '):p[0]+' '+p[p.length-1];}
+let toastT;
+/* toast: redefinido na interface */
+
+
+/* ===== Exportar Excel ===== */
+function exportarExcel(){
+  if(!window.XLSX){toast('Carregando módulo de exportação...','erro');return;}
+  const total=dadosFiltrados().length;
+  if(!total){toast('Não há crianças para exportar.','erro');return;}
+  if(!confirm('A planilha terá dados de saúde de '+plural(total,'criança','crianças')+'.\n\nGuarde em local protegido, não envie por WhatsApp ou e-mail pessoal e apague quando não precisar mais. O CPF sai mascarado.\n\nA exportação fica registrada no seu usuário. Continuar?'))return;
+  const wb=XLSX.utils.book_new();
+  // Aba 1: situação geral
+  const linhas=dadosFiltrados().map(c=>{
+    const r=resumo(c);
+    const row={'Nome':c.nome,'CPF (mascarado)':mascararCpf(c.cpf),'Nascimento':c.nasc||'','Idade':idadeTxt(c.nasc),'UBS':c.ubs||'','ACS':c.acs||'',
+      'Cobertura %':r.cob,'Doses em dia':r.aplicadas,'Devidas':r.devidas,'Atrasadas':r.atrasadas,
+      'Situação':r.situacao==='atr'?'Com atraso':r.situacao==='prox'?'A vencer':'Em dia'};
+    SCHED.forEach(d=>{const s=statusDose(c,d);row[d.vac.split(' ')[0]+' '+d.dose.replace('ª dose','ª').replace('Dose única','U').replace('Dose inicial','ini').replace('Campanha anual','camp').replace('Ao nascer','AN').replace('Reforço','R')]=s.st==='ap'?fmt(s.data):s.st==='at'?'ATRASADA':s.st==='pr'?'a vencer':s.st==='ag'?'aguardando dose anterior':'';});
+    return row;
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(linhas),'Acompanhamento');
+  // Aba 2: pendências
+  const pend=[];
+  dadosFiltrados().forEach(c=>{const r=resumo(c);r.dosesAtrasadas.forEach(d=>{const v=vencDose(c,d).venc;pend.push({'Nome':c.nome,'UBS':c.ubs||'','ACS':c.acs||'','Vacina':d.vac,'Dose':d.dose,'Prevista para':fmt(v.toISOString().slice(0,10)),'Dias de atraso':diasEntre(HOJE,v)});});});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(pend.length?pend:[{Aviso:'Sem pendências'}]),'Pendências');
+  XLSX.writeFile(wb,'acompanhamento-vacinacao-'+hojeLocal()+'.xlsx');
+  auditar('exportar_excel',{detalhe:total+' crianças'});
+  toast('Excel exportado ✓','ok');
+}
+
+
+
+/* =====================================================================
+   INTERFACE (visual, navegação e formulários)
+   A lógica de cálculo (esquema, status, aprazamento, travas) fica acima,
+   sem alterações.
+   ===================================================================== */
+
+function ic(n,cls){return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${cls?` class="${cls}"`:''}>${ICONS[n]||''}</svg>`;}
+function btnFechar(acao){return `<button type="button" class="icon-btn" onclick="${acao||'fecharModal()'}" aria-label="Fechar" title="Fechar">${ic('x')}</button>`;}
+function isoLocal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function hojeLocal(){return isoLocal(new Date());}
+function semAcento(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'');}
+function pctTxt(a,b){return b?Math.round(a/b*100)+'%':'0%';}
+function plural(n,s,p){return n+' '+(n===1?s:p);}
+function cap(s){s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);}
+function toast(msg,tipo='ok'){
+  const t=$('toast');const icn={ok:'checkC',erro:'alertC'}[tipo]||'info';
+  t.innerHTML=ic(icn)+'<span>'+esc(msg)+'</span>';t.className='show '+tipo;
+  clearTimeout(toastT);toastT=setTimeout(()=>t.className='',tipo==='erro'?4500:3200);
+}
+/* etiqueta de situação sempre com ícone + texto */
+const ST_IC={ok:'checkC',prox:'clock',atr:'alert',acc:'info'};
+function tagSt(st,txt){return `<span class="tag i ${st}">${ic(ST_IC[st]||'info')}${txt}</span>`;}
+
+/* =========================================================================
+   EQUIPE (só coordenação)
+   Cria contas sem sair do sistema. A conta é criada numa instância separada
+   do Firebase, para não derrubar a sessão de quem está cadastrando, com uma
+   senha aleatória que ninguém vê. A pessoa recebe um e-mail para criar a
+   própria senha.
+   ========================================================================= */
+let equipeLista=[];
+let fbAppCadastro=null;
+
+function listaUbsConhecidas(){
+  return [...new Set([...((APP_CFG&&Array.isArray(APP_CFG.ubs))?APP_CFG.ubs:[]),...dados.map(c=>c.ubs),...equipeLista.map(u=>u.ubs)].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+}
+async function abrirEquipe(){
+  if(!perfilAtual||perfilAtual.tipo!=='coord')return;
+  abrirModal({tipo:'drawer',
+    head:`<span class="avatar">${ic('kids')}</span><div class="sh-info"><h2>Equipe</h2><p>Quem pode entrar no sistema</p></div>${btnFechar()}`,
+    body:`<div class="empty">${ic('kids')}<b>Carregando...</b></div>`});
+  try{
+    const snap=await fbDb.collection(COL_USUARIOS).get();
+    equipeLista=[];snap.forEach(d=>{const u=d.data();u.uid=d.id;equipeLista.push(u);});
+    equipeLista.sort((a,b)=>(b.ativo===true)-(a.ativo===true)||String(a.nome||'').localeCompare(String(b.nome||'')));
+  }catch(err){toast('Não foi possível carregar a equipe: '+traduzErro(err),'erro');fecharModal();return;}
+  desenharEquipe();
+}
+function desenharEquipe(){
+  const linhas=equipeLista.map(u=>{
+    const papel=u.perfil==='coord'?MARCA.rotuloCoordenacao:(u.ubs||'Sem UBS');
+    const st=u.ativo===true?tagSt('ok','Ativo'):'<span class="tag">Inativo</span>';
+    const eu=u.uid===usuarioAtual.uid?' <span class="muted">(você)</span>':'';
+    return `<button type="button" class="ag-item" onclick="editarMembro('${esc(u.uid)}')"${u.uid===usuarioAtual.uid?' disabled':''}><span class="avatar">${esc(iniciais(u.nome||u.email))}</span><span class="ag-info"><span class="ag-nome" style="display:block">${esc(u.nome||'—')}${eu}</span><span class="ag-sub" style="display:block">${esc(u.email||'')} · ${esc(papel)}</span></span>${st}</button>`;
+  }).join('');
+  abrirModal({tipo:'drawer',manterScroll:true,
+    head:`<span class="avatar">${ic('kids')}</span><div class="sh-info"><h2>Equipe</h2><p>${plural(equipeLista.filter(u=>u.ativo===true).length,'pessoa ativa','pessoas ativas')}</p></div>${btnFechar()}`,
+    body:`<p class="muted" style="margin-bottom:12px">Toque em uma pessoa para mudar a UBS, o perfil ou desativar o acesso. Quem sai da equipe deve ser desativado no mesmo dia.</p><div class="ag-list">${linhas||'<p class="muted">Ninguém cadastrado.</p>'}</div>`,
+    foot:`<span class="spacer"></span><button type="button" class="btn btn-primary" onclick="editarMembro('')">${ic('plus')}Nova pessoa</button>`});
+}
+function editarMembro(uid){
+  const u=uid?equipeLista.find(x=>x.uid===uid):null;
+  if(u&&u.uid===usuarioAtual.uid)return;
+  const ubsOpts=listaUbsConhecidas();
+  const perfil=u?u.perfil:'ubs';
+  abrirModal({tipo:'dialog',
+    head:`<span class="avatar">${u?esc(iniciais(u.nome||u.email)):ic('plus')}</span><div class="sh-info"><h2>${u?'Editar acesso':'Nova pessoa na equipe'}</h2><p>${u?esc(u.email||''):'Ela recebe um e-mail para criar a própria senha'}</p></div>${btnFechar('desenharEquipe()')}`,
+    body:`<div class="form-grid">
+      <div class="field full"><label for="eqNome">Nome *</label><input id="eqNome" class="input" value="${u?esc(u.nome||''):''}" autocomplete="off"><span class="err" id="errEqNome"></span></div>
+      <div class="field full"><label for="eqEmail">E-mail *</label><input id="eqEmail" class="input" type="email" value="${u?esc(u.email||''):''}" ${u?'readonly':''} autocomplete="off" spellcheck="false"><span class="err" id="errEqEmail"></span></div>
+      <div class="field"><label for="eqPerfil">Perfil *</label><select id="eqPerfil" class="select" onchange="$('wrapEqUbs').classList.toggle('hidden',this.value==='coord')"><option value="ubs"${perfil==='ubs'?' selected':''}>Equipe de UBS</option><option value="coord"${perfil==='coord'?' selected':''}>${esc(MARCA.rotuloCoordenacao)}</option></select><span class="hint">A coordenação vê todas as UBS</span></div>
+      <div class="field${perfil==='coord'?' hidden':''}" id="wrapEqUbs"><label for="eqUbs">UBS *</label><input id="eqUbs" class="input" list="eqUbsSug" value="${u?esc(u.ubs||''):''}" autocomplete="off"><datalist id="eqUbsSug">${ubsOpts.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><span class="hint">Escreva igual ao cadastro das crianças</span><span class="err" id="errEqUbs"></span></div>
+      ${u?`<label class="chk full"><input type="checkbox" id="eqAtivo"${u.ativo===true?' checked':''}>Acesso ativo</label>`:''}
+    </div>`,
+    foot:`${u?`<button type="button" class="btn btn-ghost" onclick="reenviarSenha('${esc(u.uid)}')">Enviar link de senha</button>`:''}<span class="spacer"></span><button type="button" class="btn btn-secondary" onclick="desenharEquipe()">Cancelar</button><button type="button" class="btn btn-primary" id="btnEqSalvar" onclick="salvarMembro('${u?esc(u.uid):''}')">${ic('check')}${u?'Salvar':'Cadastrar e enviar convite'}</button>`});
+}
+function senhaAleatoria(){const a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a))+'aA1!';}
+async function salvarMembro(uid){
+  const nome=$('eqNome').value.trim().replace(/\s+/g,' ');
+  const email=$('eqEmail').value.trim().toLowerCase();
+  const perfil=$('eqPerfil').value==='coord'?'coord':'ubs';
+  const ubs=perfil==='coord'?'':$('eqUbs').value.trim().replace(/\s+/g,' ');
+  ['errEqNome','errEqEmail','errEqUbs'].forEach(e=>$(e)&&($(e).textContent=''));
+  let ok=true;
+  if(!nome){$('errEqNome').textContent='Escreva o nome.';ok=false;}
+  if(!uid&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('errEqEmail').textContent='E-mail inválido.';ok=false;}
+  if(perfil==='ubs'&&!ubs){$('errEqUbs').textContent='Informe a UBS.';ok=false;}
+  if(!ok)return;
+  const b=$('btnEqSalvar');if(b)b.disabled=true;
+  const ts=firebase.firestore.FieldValue.serverTimestamp();
+  try{
+    if(uid){
+      const ativo=!!($('eqAtivo')&&$('eqAtivo').checked);
+      await fbDb.collection(COL_USUARIOS).doc(uid).update({nome,perfil,ubs,ativo,atualizadoEm:ts,atualizadoPor:usuarioAtual.uid});
+      const u=equipeLista.find(x=>x.uid===uid);if(u)Object.assign(u,{nome,perfil,ubs,ativo});
+      auditar('editar_usuario',{detalhe:uid+' '+perfil+(ubs?' '+ubs:'')+(ativo?'':' inativo')});
+      toast('Acesso atualizado','ok');
+    }else{
+      if(equipeLista.some(x=>String(x.email||'').toLowerCase()===email)){$('errEqEmail').textContent='Já existe alguém com este e-mail.';if(b)b.disabled=false;return;}
+      if(!fbAppCadastro){fbAppCadastro=firebase.initializeApp(APP_CFG.firebase,'cadastroEquipe');await fbAppCadastro.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);}
+      const sec=fbAppCadastro.auth();
+      let novoUid;
+      try{
+        const cred=await sec.createUserWithEmailAndPassword(email,senhaAleatoria());
+        novoUid=cred.user.uid;
+      }catch(err){
+        if(err&&err.code==='auth/email-already-in-use')$('errEqEmail').textContent='Este e-mail já tem conta no Firebase. Libere pelo Firebase Console (veja docs/IMPLANTACAO.md).';
+        else if(err&&err.code==='auth/operation-not-allowed'||err&&err.code==='auth/admin-restricted-operation')toast('O Firebase está bloqueando a criação de contas. Veja docs/IMPLANTACAO.md, passo 6.','erro');
+        else toast('Não foi possível criar a conta: '+traduzErroAuth(err),'erro');
+        if(b)b.disabled=false;return;
+      }finally{try{await sec.signOut();}catch(e){}}
+      await fbDb.collection(COL_USUARIOS).doc(novoUid).set({nome,email,perfil,ubs,ativo:true,criadoEm:ts,criadoPor:usuarioAtual.uid});
+      try{await fbAuth.sendPasswordResetEmail(email);}catch(e){console.warn(e);}
+      equipeLista.push({uid:novoUid,nome,email,perfil,ubs,ativo:true});
+      equipeLista.sort((a,b)=>(b.ativo===true)-(a.ativo===true)||String(a.nome||'').localeCompare(String(b.nome||'')));
+      auditar('criar_usuario',{detalhe:novoUid+' '+perfil+(ubs?' '+ubs:'')});
+      toast('Cadastrado. '+nome.split(' ')[0]+' vai receber um e-mail para criar a senha.','ok');
+    }
+    desenharEquipe();
+  }catch(err){console.error(err);toast('Não foi possível salvar: '+traduzErro(err),'erro');if(b)b.disabled=false;}
+}
+async function reenviarSenha(uid){
+  const u=equipeLista.find(x=>x.uid===uid);if(!u||!u.email)return;
+  try{await fbAuth.sendPasswordResetEmail(u.email);toast('Link enviado para '+u.email,'ok');auditar('enviar_link_senha',{detalhe:uid});}
+  catch(err){toast('Não foi possível enviar: '+traduzErroAuth(err),'erro');}
+}
+
+/* ===== Acesso ===== */
+function mostrarApp(on){
+  $('loginScreen').classList.toggle('hidden',on);
+  $('app').classList.toggle('hidden',!on);
+}
+function iniciarSessao(){
+  mostrarApp(true);
+  $('perfilBadge').textContent=usuarioAtual.nome;
+  $('perfilBadge').title=usuarioAtual.email+' · '+perfilAtual.nome;
+  $('subtitulo').textContent=perfilAtual.nome;
+  $('navFoot').textContent=usuarioAtual.nome+' · '+perfilAtual.nome+' · versão '+VERSAO_APP;
+  $('btnEquipe').classList.toggle('hidden',perfilAtual.tipo!=='coord');
+  $('fStatus').value='';$('fBusca').value='';
+  aplicarFiltroAcesso();
+  popularFiltros();
+  agModoEscolhido=false;
+  aba('criancas');
+  iniciarSincronizacao();
+  inatUltimo=0;reiniciarInatividade();
+  auditar('sessao_iniciada');
+  if(!guiaVisto())setTimeout(()=>abrirGuia(0),350);
+}
+function aplicarFiltroAcesso(){
+  const ubs=perfilAtual.tipo==='ubs';
+  ['fUbs','aUbs','pUbs'].forEach(id=>{const el=$(id);if(!el)return;el.value='';el.classList.toggle('hidden',ubs);const w=el.closest('.sel-ic');if(w)w.classList.toggle('hidden',ubs);});
+  $('toolbarCriancas').classList.toggle('no-ubs',ubs);
+}
+
+/* ===== Termo de confidencialidade (primeiro acesso) ===== */
+function abrirTermo(){
+  const org=esc((APP_CFG&&APP_CFG.orgao&&APP_CFG.orgao.nome)||'Secretaria Municipal de Saúde');
+  abrirModal({tipo:'dialog',travado:true,
+    head:`<span class="avatar">${ic('shield')}</span><div class="sh-info"><h2>Termo de confidencialidade</h2><p>Leia antes do primeiro acesso</p></div>`,
+    body:`<div class="prose">
+      <p>Olá, <strong>${esc(usuarioAtual.nome)}</strong>. Este sistema guarda dados pessoais e de saúde de crianças, protegidos pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Ao continuar, você se compromete a:</p>
+      <ul>
+        <li>usar os dados só para acompanhar a vacinação, como parte do seu trabalho na ${org};</li>
+        <li>não compartilhar sua senha nem deixar o sistema aberto em computador sem ninguém por perto;</li>
+        <li>não copiar, fotografar ou enviar dados das crianças por WhatsApp, e-mail pessoal ou redes sociais;</li>
+        <li>guardar planilhas exportadas em local protegido e apagá-las quando não precisar mais;</li>
+        <li>avisar a coordenação se perceber acesso indevido ou vazamento.</li>
+      </ul>
+      <p>Seus acessos e alterações ficam registrados com seu usuário, data e hora.</p>
+      <p><button type="button" class="btn-link-cloud" style="margin:0" onclick="abrirPrivacidade(true)">Ler o aviso de privacidade completo</button></p>
+    </div>`,
+    foot:`<button type="button" class="btn btn-secondary" onclick="fazerLogout()">Sair</button><span class="spacer"></span><button type="button" class="btn btn-primary" id="btnAceite" onclick="aceitarTermo()">${ic('check')}Li e aceito</button>`});
+}
+async function aceitarTermo(){
+  const b=$('btnAceite');if(b)b.disabled=true;
+  try{
+    await fbDb.collection(COL_USUARIOS).doc(usuarioAtual.uid).update({termoVersao:TERMO_VERSAO,termoAceitoEm:firebase.firestore.FieldValue.serverTimestamp()});
+  }catch(err){toast('Não foi possível registrar o aceite: '+traduzErro(err),'erro');if(b)b.disabled=false;return;}
+  usuarioAtual.termoVersao=TERMO_VERSAO;
+  auditar('aceite_termo',{detalhe:TERMO_VERSAO});
+  fecharModal();
+  iniciarSessao();
+}
+
+/* ===== Aviso de privacidade (LGPD art. 9º) ===== */
+function abrirPrivacidade(voltarAoTermo){
+  const cfg=APP_CFG||{};const org=cfg.orgao||{};const enc=cfg.encarregado||{};
+  const orgNome=esc(org.nome||'Secretaria Municipal de Saúde');
+  const encTxt=enc.nome||enc.email
+    ?`${esc(enc.nome||'')}${enc.email?` · <a href="mailto:${esc(enc.email)}">${esc(enc.email)}</a>`:''}`
+    :'<em>a definir pela Secretaria</em>';
+  const retencao=esc(cfg.retencao||'Os registros são mantidos enquanto a criança estiver em acompanhamento e, depois, pelo prazo definido na política de retenção da Secretaria.');
+  const fechar=voltarAoTermo?'abrirTermo()':'fecharModal()';
+  abrirModal({tipo:'dialog',travado:!!voltarAoTermo,
+    head:`<span class="avatar">${ic('shield')}</span><div class="sh-info"><h2>Aviso de privacidade</h2><p>Como os dados são tratados neste sistema</p></div>${btnFechar(fechar)}`,
+    body:`<div class="prose">
+      <h4>Quem é o controlador</h4><p>${orgNome}.</p>
+      <h4>Para que os dados são usados</h4><p>Acompanhar o calendário vacinal das crianças menores de 1 ano, encontrar doses atrasadas e organizar a busca ativa pelas UBS e pelos agentes comunitários de saúde.</p>
+      <h4>Base legal</h4><p>Execução de políticas públicas e tutela da saúde, em procedimento realizado por profissionais e serviços de saúde (LGPD, art. 7º, III e VIII; art. 11, II, "b" e "f"; art. 23), sempre no melhor interesse da criança (art. 14).</p>
+      <h4>Quais dados</h4><p>Das crianças: nome, CPF ou Cartão SUS, data de nascimento, UBS, ACS responsável e datas das vacinas. Dos usuários: nome, e-mail e o registro dos acessos e alterações.</p>
+      <h4>Quem tem acesso</h4><p>Cada UBS vê só as próprias crianças. A ${esc(MARCA.rotuloCoordenacao)} vê todas. O acesso é individual, com e-mail e senha, e encerra sozinho após ${INATIVIDADE_MIN} minutos sem uso.</p>
+      <h4>Onde ficam guardados</h4><p>No Google Cloud Firestore, contratado como operador${cfg.localDados?`, na região ${esc(cfg.localDados)}`:''}. Os dados não ficam salvos no aparelho de quem usa o sistema e não são compartilhados com terceiros.</p>
+      <h4>Por quanto tempo</h4><p>${retencao}</p>
+      <h4>Direitos do titular</h4><p>Os responsáveis pela criança podem pedir confirmação, acesso, correção ou informações sobre o uso dos dados (LGPD, art. 18), diretamente na UBS ou com o encarregado.</p>
+      <h4>Encarregado pelo tratamento de dados</h4><p>${encTxt}</p>
+    </div>`,
+    foot:`<span class="spacer"></span><button type="button" class="btn btn-primary" onclick="${fechar}">Entendi</button>`});
+}
+
+/* ===== Situação da nuvem ===== */
+function abrirStatusNuvem(){
+  let badge='<span class="tag plain">Desconectado</span>',desc='Sem conexão com a nuvem no momento.';
+  if(fbStatus==='conectado'){badge='<span class="tag ok">Sincronizado</span>';desc='Os dados estão em dia e as alterações aparecem em todos os aparelhos em tempo real.'+(fbUltimaSinc?' Última atualização às '+fbUltimaSinc.toLocaleTimeString('pt-BR')+'.':'');}
+  else if(fbStatus==='conectando'){badge='<span class="tag prox">Conectando</span>';desc='Estabelecendo conexão com a nuvem...';}
+  else if(fbStatus==='erro'){badge='<span class="tag atr">Erro</span>';desc=esc(fbUltimoErro||'Falha na conexão.');}
+  const coord=perfilAtual&&perfilAtual.tipo==='coord';
+  abrirModal({tipo:'dialog',
+    head:`<span class="avatar">${ic('cloud')}</span><div class="sh-info"><h2>Conexão e acesso</h2><p>${esc(usuarioAtual?usuarioAtual.email:'')}</p></div>${btnFechar()}`,
+    body:`<div class="fb-status"><div class="fb-status-row"><span>Situação</span>${badge}</div><p>${desc}</p></div>
+      <div class="fb-sec"><h3>Seu acesso</h3><p>${esc(usuarioAtual?usuarioAtual.nome:'')} · ${esc(perfilAtual?perfilAtual.nome:'')}</p></div>
+      <div class="fb-sec"><h3>Privacidade</h3><p>Os dados ficam só na nuvem e na memória desta aba. Ao sair ou fechar a aba, nada fica guardado neste aparelho.</p>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="abrirPrivacidade()">${ic('shield')}Aviso de privacidade</button></div>
+      ${coord?`<div class="fb-sec"><h3>Equipe</h3><p>Cadastre, mude de UBS ou desative quem usa o sistema.</p>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="abrirEquipe()">${ic('kids')}Gerenciar equipe</button></div>
+      <div class="fb-sec"><h3>Importar crianças</h3><p>Use para trazer a base de outro sistema, num arquivo JSON no formato descrito em docs/IMPLANTACAO.md. Registros que já existem são ignorados. Depois, apague o arquivo do computador.</p>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="abrirImportacao()">${ic('upload')}Escolher arquivo</button></div>`:''}`,
+    foot:`<span class="versao">versão ${VERSAO_APP}</span><span class="spacer"></span><button type="button" class="btn btn-secondary" onclick="fecharModal()">Fechar</button>`});
+}
+
+/* ===== Navegação ===== */
+const TITULOS={criancas:'Crianças',agenda:'Agenda',painel:'Painel'};
+function aba(nome){
+  fecharModal();
+  ['criancas','agenda','painel'].forEach(a=>$('sec-'+a).classList.toggle('hidden',a!==nome));
+  document.querySelectorAll('.nav-btn[data-aba]').forEach(b=>{const on=b.dataset.aba===nome;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  $('pageTitle').textContent=TITULOS[nome]||'';
+  window.scrollTo({top:0,behavior:'instant'});
+  if(nome==='criancas')renderLista();
+  if(nome==='agenda')renderAgenda();
+  if(nome==='painel')requestAnimationFrame(()=>renderPainel());
+}
+function atualizarVisiveis(){
+  if(!$('sec-painel').classList.contains('hidden'))renderPainel();
+  if(!$('sec-agenda').classList.contains('hidden'))renderAgenda();
+}
+
+/* ===== Indicadores ===== */
+function statsGlobais(lista){
+  let emdia=0,comatr=0,prox=0,apl=0,dev=0;
+  lista.forEach(c=>{const r=resumo(c);if(r.situacao==='atr')comatr++;else if(r.situacao==='prox')prox++;else emdia++;apl+=r.aplicadas;dev+=r.devidas;});
+  const cob=dev?Math.round(apl/dev*100):100;
+  return {total:lista.length,emdia,comatr,prox,cob,apl,dev};
+}
+function statHTML(tom,icone,lbl,val,sub,meter){
+  return `<div class="stat ${tom}"><span class="stat-label"><span class="stat-ic ${tom}">${ic(icone)}</span>${lbl}</span><span class="stat-value">${val}</span><span class="stat-sub">${sub}</span>${meter!=null?`<div class="meter"><span style="width:${meter}%"></span></div>`:''}</div>`;
+}
+function renderKpisCriancas(base,filtrando){
+  const s=statsGlobais(base);const fs=$('fStatus').value;
+  const t=[
+    {k:'',tom:'acc',icone:'baby',lbl:'Crianças',val:s.total,sub:filtrando?'no filtro atual':'acompanhadas'},
+    {k:'ok',tom:'ok',icone:'checkC',lbl:'Em dia',val:s.emdia,sub:pctTxt(s.emdia,s.total)+' das crianças'},
+    {k:'prox',tom:'prox',icone:'clock',lbl:'Vai vencer',val:s.prox,sub:'vacina em até 30 dias'},
+    {k:'atr',tom:'atr',icone:'alert',lbl:'Atrasadas',val:s.comatr,sub:pctTxt(s.comatr,s.total)+' das crianças'}
+  ];
+  $('kpisCriancas').innerHTML=t.map(x=>{const ativo=x.k&&fs===x.k;return `<button type="button" class="stat ${x.tom}${ativo?' is-active':''}" onclick="filtrarStatus('${x.k}')" aria-pressed="${ativo?'true':'false'}" title="${x.k?'Mostrar só: '+x.lbl.toLowerCase():'Mostrar todas'}"><span class="stat-label"><span class="stat-ic ${x.tom}">${ic(x.icone)}</span>${x.lbl}</span><span class="stat-value">${x.val}</span><span class="stat-sub">${x.sub}</span></button>`;}).join('');
+}
+function filtrarStatus(k){const f=$('fStatus');f.value=(k&&f.value===k)?'':k;renderLista();}
+
+/* ===== Filtros ===== */
+function popularFiltros(){
+  const _d=dadosFiltrados();
+  const ubs=[...new Set(_d.map(c=>c.ubs).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const opts='<option value="">Todas as UBS</option>'+ubs.map(u=>`<option>${esc(u)}</option>`).join('');
+  ['fUbs','pUbs'].forEach(id=>{const el=$(id);if(!el)return;const v=el.value;el.innerHTML=opts;el.value=ubs.includes(v)?v:'';});
+  popularAcs();
+}
+function popularAcs(){
+  const fu=(perfilAtual&&perfilAtual.tipo==='ubs')?perfilAtual.ubs:$('fUbs').value;
+  const acs=[...new Set(dadosFiltrados().filter(c=>!fu||c.ubs===fu).map(c=>c.acs).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const fA=$('fAcs');const v=fA.value;
+  fA.innerHTML='<option value="">Todos os ACS</option>'+acs.map(a=>`<option>${esc(a)}</option>`).join('');
+  fA.value=acs.includes(v)?v:'';
+}
+function escopoLista(){
+  const q=semAcento(($('fBusca').value||'').toLowerCase().trim());
+  const qd=q.replace(/\D/g,'');
+  const fu=(perfilAtual&&perfilAtual.tipo==='ubs')?perfilAtual.ubs:$('fUbs').value;
+  const fa=$('fAcs').value;
+  return dadosFiltrados().filter(c=>{
+    if(fu&&c.ubs!==fu)return false;
+    if(fa&&c.acs!==fa)return false;
+    if(q){
+      const nomeOk=semAcento(String(c.nome).toLowerCase()).includes(q);
+      const docOk=qd.length>=3&&String(c.cpf||'').replace(/\D/g,'').includes(qd);
+      if(!nomeOk&&!docOk)return false;
+    }
+    return true;
+  });
+}
+
+/* ===== Situação por marco (linha do tempo) ===== */
+function marcoStatus(c,m){
+  const ss=SCHED.filter(d=>d.mes===m.mes).map(d=>statusDose(c,d));
+  if(ss.some(s=>s.invalida))return {st:'inv',lbl:'Verificar data'};
+  if(ss.every(s=>s.st==='ap'))return {st:'ok',lbl:'Completo'};
+  if(ss.some(s=>s.st==='at'))return {st:'atr',lbl:'Atrasado'};
+  if(ss.some(s=>s.st==='pr'))return {st:'prox',lbl:'A vencer'};
+  if(ss.some(s=>s.st==='ag'))return {st:'fut',lbl:'Aguardando dose anterior'};
+  return {st:'fut',lbl:'Ainda não'};
+}
+function trilha(c){
+  return `<span class="track" role="img" aria-label="Situação por marco de idade">${MARCOS.map(m=>{const s=marcoStatus(c,m);return `<span class="trk ${s.st}" title="${m.nome}: ${s.lbl}"><i></i><em>${m.mes}m</em></span>`;}).join('')}</span>`;
+}
+
+/* ===== Lista de crianças ===== */
+let ubsColapsadas=new Set();
+function toggleUbs(u){if(ubsColapsadas.has(u))ubsColapsadas.delete(u);else ubsColapsadas.add(u);renderLista();}
+function badgeCrianca(r){
+  if(r.situacao==='atr')return tagSt('atr',plural(r.atrasadas,'vacina atrasada','vacinas atrasadas'));
+  if(r.situacao==='prox')return tagSt('prox',plural(r.proximas,'vacina vai vencer','vacinas vão vencer'));
+  return tagSt('ok','Em dia');
+}
+/* texto da próxima vacina, em linguagem simples */
+function proxInfo(px){
+  if(!px)return {cls:'ok',icone:'checkC',titulo:'Todas as vacinas até 1 ano',sub:'Esquema completo'};
+  const pc=proxClasse(px.dias);const pq=proxQuando(px.dias);const dt=px.venc.toLocaleDateString('pt-BR');
+  const vacs=proxVacNomes(px.doses);
+  if(pc==='atr')return {cls:'atr',icone:'alert',titulo:cap(pq),sub:'Desde '+dt+' · '+vacs};
+  if(pq)return {cls:'prox',icone:'clock',titulo:'Vence '+pq+' · '+dt,sub:vacs};
+  return {cls:'fut',icone:'calendar',titulo:'Próxima em '+dt,sub:vacs};
+}
+function renderLista(){
+  const base=escopoLista();
+  const filtrando=!!(($('fBusca').value||'').trim()||$('fAcs').value||(perfilAtual&&perfilAtual.tipo==='coord'&&$('fUbs').value));
+  renderKpisCriancas(base,filtrando);
+  const fs=$('fStatus').value;const ord=$('fOrdem').value;
+  const lista=fs?base.filter(c=>resumo(c).situacao===fs):base.slice();
+  const R=new Map(lista.map(c=>[c.id,{r:resumo(c),px:proximaVacina(c)}]));
+  const pxT=c=>{const p=R.get(c.id).px;return p?+p.venc:Infinity;};
+  lista.sort((a,b)=>{
+    if(ord==='nome')return String(a.nome).localeCompare(b.nome);
+    if(ord==='idade')return String(b.nasc||'').localeCompare(String(a.nasc||''))||String(a.nome).localeCompare(b.nome);
+    if(ord==='proxima')return (pxT(a)-pxT(b))||String(a.nome).localeCompare(b.nome);
+    const ra=R.get(a.id).r,rb=R.get(b.id).r;
+    return (rb.atrasadas-ra.atrasadas)||(pxT(a)-pxT(b))||String(a.nome).localeCompare(b.nome);
+  });
+  const stLbl={ok:'em dia',prox:'com vacina para vencer',atr:'com vacina atrasada'}[fs];
+  $('listaInfo').innerHTML=plural(lista.length,'criança','crianças')+(fs?` ${stLbl} · <button type="button" class="btn-link-cloud" style="margin:0" onclick="filtrarStatus('')">mostrar todas</button>`:'');
+  const cont=$('listaCriancas');
+  if(!lista.length){cont.innerHTML=`<div class="rows"><div class="empty">${ic('search')}<b>Nenhuma criança encontrada</b>Confira o nome digitado ou mude os filtros.</div></div>`;return;}
+  const linha=c=>{
+    const {r,px}=R.get(c.id);
+    const pi=proxInfo(px);
+    const next=`<span class="row-next ${pi.cls}">${ic(pi.icone)}<span class="rn-txt"><b>${esc(pi.titulo)}</b><span>${esc(pi.sub)}</span></span></span>`;
+    return `<button type="button" class="row st-${r.situacao}" onclick="abrirCaderneta('${c.id}')"><span class="avatar st-${r.situacao}">${iniciais(c.nome)}</span><span class="row-main"><span class="row-name">${esc(c.nome)}</span><span class="row-meta">${idadeTxt(c.nasc)} · ACS ${esc(nomeCurto(c.acs)||'—')}</span></span>${trilha(c)}${next}<span class="row-status">${badgeCrianca(r)}</span>${ic('chevR')}</button>`;
+  };
+  const agrupar=perfilAtual&&perfilAtual.tipo==='coord'&&!$('fUbs').value;
+  if(!agrupar){cont.innerHTML=`<div class="rows">${lista.map(linha).join('')}</div>`;return;}
+  const grupos={};lista.forEach(c=>{const u=c.ubs||'Não informada';(grupos[u]=grupos[u]||[]).push(c);});
+  cont.innerHTML=Object.keys(grupos).sort((a,b)=>a.localeCompare(b)).map(u=>{
+    const lst=grupos[u];const g=statsGlobais(lst);const aberto=!ubsColapsadas.has(u);
+    return `<div class="grp ${aberto?'open':''}"><button type="button" class="grp-head" onclick="toggleUbs(this.dataset.u)" data-u="${esc(u)}" aria-expanded="${aberto}">${ic('chevR','grp-chev')}<span class="grp-name">${esc(u)}</span><span class="grp-stats"><span>${plural(g.total,'criança','crianças')}</span><span class="grp-cov" title="Cobertura: doses aplicadas sobre doses devidas"><span class="meter"><span style="width:${g.cob}%"></span></span><b>${g.cob}%</b></span>${g.comatr?tagSt('atr',g.comatr+' com atraso'):tagSt('ok','sem atraso')}</span></button><div class="grp-body"><div class="rows">${lst.map(linha).join('')}</div></div></div>`;
+  }).join('');
+}
+
+/* ===== Painel lateral / folha ===== */
+function abrirModal(o){
+  let m=$('modal');
+  const mesmo=!!m&&m.dataset.tipo===o.tipo;
+  let prev=0;
+  if(mesmo&&o.manterScroll){const sb=m.querySelector('.sheet-body');if(sb)prev=sb.scrollTop;}
+  if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m);}
+  m.dataset.tipo=o.tipo;
+  m.className='overlay '+(o.tipo==='drawer'?'is-drawer':'is-dialog')+(mesmo?' no-anim':'');
+  m.innerHTML=`<div id="modalBox" class="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="handle"></div><div class="sheet-head">${o.head}</div><div class="sheet-body">${o.body}</div>${o.foot?`<div class="sheet-foot">${o.foot}</div>`:''}</div>`;
+  m.dataset.travado=o.travado?'1':'';
+  m.onclick=e=>{if(e.target===m&&!o.travado)fecharModal();};
+  document.body.style.overflow='hidden';
+  const sb=m.querySelector('.sheet-body');if(prev&&sb)sb.scrollTop=prev;
+  if(!mesmo)setTimeout(()=>{const b=$('modalBox');if(b&&!b.contains(document.activeElement))b.focus({preventScroll:true});},40);
+}
+function fecharModal(){const m=$('modal');if(m)m.remove();document.body.style.overflow='';}
+
+/* ===== Caderneta da criança ===== */
+let cadAtual=null;
+function vacCurta(d){return d.vac.split(' (')[0]+' · '+d.dose.toLowerCase();}
+function abrirCaderneta(id,manterScroll){
+  const c=dados.find(x=>x.id===id);if(!c)return;cadAtual=id;
+  const r=resumo(c);const px=proximaVacina(c);const hoje=hojeLocal();
+  const minmax=`max="${hoje}"${c.nasc?` min="${c.nasc}"`:''}`;
+  const DIC={ap:'check',at:'alert',pr:'clock',fu:'circle',ag:'circle'};
+  let secoes='';
+  MARCOS.forEach(m=>{
+    const doses=SCHED.filter(d=>d.mes===m.mes);if(!doses.length)return;
+    const ms=marcoStatus(c,m);
+    const tagCls={ok:'ok',atr:'atr',prox:'prox',inv:'atr',fut:''}[ms.st];
+    const faltam=doses.filter(d=>!(c.doses&&c.doses[d.k]));
+    const linhas=doses.map(d=>{
+      const s=statusDose(c,d);
+      const st=s.invalida?'at':s.st;
+      const dv=s.venc?fmt(isoLocal(s.venc)):'';
+      let hint;
+      if(s.invalida)hint='Data errada ('+fmt(s.raw)+'): antes do nascimento ou da dose anterior. Corrija';
+      else if(s.st==='ap')hint='Aplicada em '+fmt(s.data);
+      else if(s.st==='ag')hint='Espera a dose anterior';
+      else if(s.st==='at')hint='Atrasada · era para '+dv;
+      else if(s.st==='pr')hint='Vence em '+dv;
+      else hint=dv?'Prevista para '+dv:'';
+      if(s.ajustada&&s.st!=='ap'&&!s.invalida)hint+=' (intervalo após a dose anterior)';
+      const subcls=s.invalida?'atrasada':(s.st==='ap'?'ok':(s.st==='at'?'atrasada':(s.st==='ag'?'aguardando':'')));
+      const val=s.invalida?(s.raw||''):(s.data||'');
+      const incls=s.invalida?'invalida':(s.st==='ap'?'preenchida':'');
+      const hojeBtn=!val?`<button type="button" class="btn btn-secondary btn-sm" onclick="setDose('${c.id}','${d.k}','${hoje}')" title="Registrar com a data de hoje">Hoje</button>`:'';
+      return `<div class="dose"><span class="dose-ic ${st}">${ic(DIC[st]||'circle')}</span><div><div class="dose-nome">${esc(d.vac)} <span class="muted" style="font-weight:400">· ${esc(d.dose)}</span></div><div class="dose-sub ${subcls}">${esc(hint)}</div></div><div class="dose-ctl"><input type="date" class="dose-date-in ${incls}" value="${val}" ${minmax} onchange="setDose('${c.id}','${d.k}',this.value)" aria-label="Data de aplicação: ${esc(d.vac)}, ${esc(d.dose)}">${hojeBtn}</div></div>`;
+    }).join('');
+    const visitaBtn=faltam.length>1?`<button type="button" class="btn btn-ghost btn-sm" onclick="abrirVisita(${m.mes})">${ic('calCheck')}Mesma data para todas</button>`:'';
+    const visita=faltam.length>1?`<div class="ms-visit hidden" id="visit-${m.mes}"><div class="field"><label for="visitDate-${m.mes}">Data da aplicação</label><input type="date" class="input" id="visitDate-${m.mes}" value="${hoje}" ${minmax}></div><div class="visit-doses">${faltam.map(d=>`<label class="chk"><input type="checkbox" value="${d.k}" checked>${esc(vacCurta(d))}</label>`).join('')}</div><div class="visit-actions"><button type="button" class="btn btn-primary btn-sm" onclick="aplicarVisita('${c.id}',${m.mes})">${ic('check')}Registrar as marcadas</button><button type="button" class="btn btn-ghost btn-sm" onclick="abrirVisita(${m.mes})">Cancelar</button></div></div>`:'';
+    const prev=(c.nasc&&m.mes>0)?`<span class="ms-when">previsto para ${fmt(isoLocal(addMeses(c.nasc,m.mes)))}</span>`:'';
+    const idade=m.mes===0?'0m':m.mes+'m';
+    secoes+=`<div class="ms"><div class="ms-head"><span class="ms-title"><span class="ms-age">${idade}</span>${m.nome}</span>${prev}${tagCls?tagSt(tagCls,ms.lbl):`<span class="tag">${ms.lbl}</span>`}${visitaBtn}</div>${visita}${linhas}</div>`;
+  });
+  // destaque do topo: o que fazer agora
+  const pend=dosesParaRegistrar(c);
+  let nextHtml;
+  if(!px){
+    nextHtml=`<div class="next ok"><span class="next-ic">${ic('checkC')}</span><span class="next-t">Todas as vacinas em dia</span><span class="next-s">Esquema completo até 1 ano</span></div>`;
+  }else{
+    const pi=proxInfo(px);
+    const dt=px.venc.toLocaleDateString('pt-BR');const pq=proxQuando(px.dias);
+    const tit=pi.cls==='atr'?'Vacina '+pq:pi.cls==='prox'?'Vacina vence '+pq:pi.titulo;
+    const sub=pi.cls==='atr'?'Era para '+dt:pi.cls==='prox'?'Dia '+dt:'Nenhuma vacina vence nos próximos 30 dias';
+    const chips=px.doses.map(d=>`<span class="vchip">${ic('syringe')}${esc(vacCurta(d))}</span>`).join('');
+    nextHtml=`<div class="next ${pi.cls}"><span class="next-ic">${ic(pi.icone)}</span><span class="next-t">${esc(tit)}</span><span class="next-s">${esc(sub)}</span><div class="next-vacs">${chips}</div>${pend.length?`<button type="button" class="btn ${pi.cls==='fut'?'btn-secondary':'btn-primary'} next-btn" onclick="abrirRegistro('${c.id}')">${ic('syringe')}Registrar vacinas aplicadas</button>`:''}</div>`;
+  }
+  const head=`<span class="avatar st-${r.situacao}">${iniciais(c.nome)}</span><div class="sh-info"><h2>${esc(c.nome)}</h2><p>${idadeTxt(c.nasc)} · nasc. ${fmt(c.nasc)}</p><p>${esc(c.ubs||'—')} · ACS ${esc(c.acs||'—')}${c.cpf?` · CPF <span id="cpfCad">${esc(mascararCpf(c.cpf))}</span><button type="button" id="cpfCadBtn" class="btn-link-cloud cpf-ver" onclick="mostrarCpf('${c.id}')">ver</button>`:''}</p></div>${btnFechar()}`;
+  const body=`${nextHtml}<div class="summary"><span class="sum-lbl">Caderneta</span><div class="sum-main"><b>${r.aplicadas}</b>de ${plural(r.devidas,'vacina devida','vacinas devidas')} aplicadas · ${r.cob}%</div>${badgeCrianca(r)}<div class="meter"><span style="width:${r.cob}%;background:${r.atrasadas?'var(--crit)':'var(--ok)'}"></span></div></div>${secoes}`;
+  const foot=`<button type="button" class="btn btn-danger" onclick="excluirCrianca('${c.id}')">${ic('trash')}Excluir</button><span class="spacer"></span><button type="button" class="btn btn-secondary" onclick="abrirCadastro('${c.id}')">${ic('edit')}Editar dados</button>`;
+  abrirModal({tipo:'drawer',head,body,foot,manterScroll:!!manterScroll});
+}
+
+/* ===== Registrar vacinas (fluxo guiado) ===== */
+function dosesParaRegistrar(c){
+  const lst=[];
+  SCHED.forEach(d=>{
+    if(c.doses&&c.doses[d.k])return;
+    const s=statusDose(c,d);
+    if(s.invalida)return;
+    if(s.st==='at'||s.st==='pr')lst.push({d,s});
+  });
+  if(!lst.length){const px=proximaVacina(c);if(px)px.doses.forEach(d=>lst.push({d,s:statusDose(c,d)}));}
+  return lst;
+}
+let regQuando='hoje';
+function abrirRegistro(id){
+  const c=dados.find(x=>x.id===id);if(!c)return;
+  const lst=dosesParaRegistrar(c);if(!lst.length){abrirCaderneta(id);return;}
+  const hoje=hojeLocal();
+  const ontemD=new Date();ontemD.setDate(ontemD.getDate()-1);const ontem=isoLocal(ontemD);
+  const podeOntem=!c.nasc||ontem>=c.nasc;
+  regQuando='hoje';
+  const itens=lst.map(({d,s})=>{
+    const devida=s.st==='at'||(s.venc&&isoLocal(s.venc)<=hoje);
+    const sub=s.st==='at'?tagSt('atr','Atrasada'):(s.venc?`<span class="reg-sub">vence ${fmt(isoLocal(s.venc))}</span>`:'');
+    return `<label class="reg-item"><input type="checkbox" value="${d.k}"${devida?' checked':''}><span class="reg-box">${ic('check')}</span><span><span class="reg-nome" style="display:block">${esc(d.vac)}</span><span class="reg-sub">${esc(d.dose)}</span></span>${sub}</label>`;
+  }).join('');
+  const head=`<span class="avatar st-${resumo(c).situacao}">${ic('syringe')}</span><div class="sh-info"><h2>Registrar vacinas</h2><p>${esc(c.nome)}</p></div>${btnFechar(`abrirCaderneta('${c.id}')`)}`;
+  const body=`<p class="passo"><span class="passo-n">1</span>Quando foram aplicadas?</p>
+    <div><div class="quando" role="group" aria-label="Data da aplicação">
+      <button type="button" class="on" data-q="hoje" onclick="setQuando('hoje')">Hoje<small>${fmt(hoje).slice(0,5)}</small></button>
+      ${podeOntem?`<button type="button" data-q="ontem" onclick="setQuando('ontem')">Ontem<small>${fmt(ontem).slice(0,5)}</small></button>`:''}
+      <button type="button" data-q="outra" onclick="setQuando('outra')">Outra data<small>escolher</small></button>
+    </div>
+    <input type="date" id="regData" class="input hidden" value="${hoje}" max="${hoje}"${c.nasc?` min="${c.nasc}"`:''} aria-label="Outra data">
+    <input type="hidden" id="regHoje" value="${hoje}"><input type="hidden" id="regOntem" value="${ontem}"></div>
+    <p class="passo"><span class="passo-n">2</span>Marque as vacinas aplicadas</p>
+    <div><div class="reg-list">${itens}</div>
+    <p class="reg-aviso">${ic('info')}<span>Já vêm marcadas as vacinas atrasadas e as que vencem hoje. Desmarque as que não foram aplicadas.</span></p></div>`;
+  const foot=`<span class="spacer"></span><button type="button" class="btn btn-secondary" onclick="abrirCaderneta('${c.id}')">Voltar</button><button type="button" class="btn btn-primary" onclick="salvarRegistro('${c.id}')">${ic('check')}Salvar vacinas</button>`;
+  abrirModal({tipo:'dialog',head,body,foot});
+}
+function setQuando(q){
+  regQuando=q;
+  document.querySelectorAll('.quando button').forEach(b=>b.classList.toggle('on',b.dataset.q===q));
+  const i=$('regData');if(i){i.classList.toggle('hidden',q!=='outra');if(q==='outra')i.focus();}
+}
+function salvarRegistro(id){
+  const c=dados.find(x=>x.id===id);if(!c)return;
+  const val=regQuando==='hoje'?$('regHoje').value:regQuando==='ontem'?$('regOntem').value:($('regData')||{}).value;
+  const erro=validarDataDose(c,val);if(erro){toast(erro,'erro');return;}
+  const marcadas=[...document.querySelectorAll('.reg-item input:checked')].map(i=>i.value);
+  if(!marcadas.length){toast('Marque pelo menos uma vacina.','erro');return;}
+  if(!c.doses)c.doses={};
+  marcadas.forEach(k=>{if(!c.doses[k])c.doses[k]=val;});
+  fbSalvarCrianca(c);auditar('registrar_doses',{criancaId:id,detalhe:marcadas.join(',')});renderLista();atualizarVisiveis();
+  toast(plural(marcadas.length,'vacina registrada','vacinas registradas')+' em '+fmt(val),'ok');
+  abrirCaderneta(id);
+}
+function abrirVisita(mes){const el=$('visit-'+mes);if(!el)return;el.classList.toggle('hidden');if(!el.classList.contains('hidden')){const i=$('visitDate-'+mes);if(i)i.focus();}}
+function validarDataDose(c,val){
+  if(!val)return 'Informe a data.';
+  const dd=new Date(val+'T00:00:00');if(isNaN(+dd))return 'Data inválida.';
+  if(c.nasc){const n=new Date(c.nasc+'T00:00:00');if(!isNaN(+n)&&dd<n)return 'Data inválida: anterior ao nascimento ('+fmt(c.nasc)+').';}
+  if(val>hojeLocal())return 'Data inválida: uma dose aplicada não pode ter data futura.';
+  return '';
+}
+function aplicarVisita(id,mes){
+  const c=dados.find(x=>x.id===id);if(!c)return;
+  const val=($('visitDate-'+mes)||{}).value;
+  const erro=validarDataDose(c,val);if(erro){toast(erro,'erro');return;}
+  const marcadas=[...document.querySelectorAll('#visit-'+mes+' input[type=checkbox]:checked')].map(i=>i.value);
+  if(!marcadas.length){toast('Marque pelo menos uma vacina.','erro');return;}
+  if(!c.doses)c.doses={};
+  marcadas.forEach(k=>{if(!c.doses[k])c.doses[k]=val;});
+  fbSalvarCrianca(c);auditar('registrar_doses',{criancaId:id,detalhe:marcadas.join(',')});renderLista();atualizarVisiveis();
+  toast(plural(marcadas.length,'vacina registrada','vacinas registradas')+' em '+fmt(val),'ok');
+  abrirCaderneta(id,true);
+}
+function setDose(id,dk,val){
+  const c=dados.find(x=>x.id===id);if(!c)return;
+  if(val){const e=validarDataDose(c,val);if(e){toast(e,'erro');abrirCaderneta(id,true);return;}}
+  if(!c.doses)c.doses={};
+  if(val)c.doses[dk]=val;else delete c.doses[dk];
+  fbSalvarCrianca(c);auditar(val?'registrar_dose':'apagar_dose',{criancaId:id,detalhe:dk});renderLista();atualizarVisiveis();
+  toast(val?'Vacina registrada em '+fmt(val):'Registro apagado','ok');
+  abrirCaderneta(id,true);
+}
+function excluirCrianca(id){
+  const c=dados.find(x=>x.id===id);
+  if(!confirm('Excluir '+(c?c.nome:'esta criança')+' e todo o histórico de doses? Essa ação não pode ser desfeita.'))return;
+  dados=dados.filter(x=>x.id!==id);fbExcluirCrianca(id);auditar('excluir_crianca',{criancaId:id});fecharModal();popularFiltros();renderLista();atualizarVisiveis();toast('Criança excluída','ok');
+}
+
+/* ===== Cadastro e edição ===== */
+function ubsDoFormulario(){const el=$('inUbs');return el?el.value.trim():'';}
+function acsSugestoes(ubs){return [...new Set(dados.filter(x=>!ubs||x.ubs===ubs).map(x=>x.acs).filter(Boolean))].sort((a,b)=>a.localeCompare(b));}
+function atualizarAcsSugestoes(){const dl=$('acsSug');if(dl)dl.innerHTML=acsSugestoes(ubsDoFormulario()).map(a=>`<option value="${esc(a)}">`).join('');}
+function mascaraDoc(el){
+  const d=el.value.replace(/\D/g,'').slice(0,15);
+  let v=d;
+  if(d.length<=11){v=d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2');}
+  else{v=[d.slice(0,3),d.slice(3,7),d.slice(7,11),d.slice(11)].filter(Boolean).join(' ');}
+  el.value=v;
+}
+function abrirCadastro(id){
+  const c=id?dados.find(x=>x.id===id):null;
+  const ubsPerfil=perfilAtual&&perfilAtual.tipo==='ubs';
+  const todasUbs=[...new Set([...dados.map(x=>x.ubs),...((APP_CFG&&Array.isArray(APP_CFG.ubs))?APP_CFG.ubs:[])].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const ubsAtual=c?c.ubs:(ubsPerfil?perfilAtual.ubs:($('fUbs').value||''));
+  const hoje=hojeLocal();
+  const voltar=c?`abrirCaderneta('${c.id}')`:'fecharModal()';
+  const head=`<span class="avatar">${c?iniciais(c.nome):ic('plus')}</span><div class="sh-info"><h2>${c?'Editar dados da criança':'Nova criança'}</h2><p>${c?'Altere os dados. As vacinas registradas não mudam.':'Depois de salvar, a caderneta abre para registrar as vacinas.'}</p></div>${btnFechar(voltar)}`;
+  const body=`<div class="form-grid">
+    <div class="field full"><label for="inNome">${ic('baby')}Nome completo da criança *</label><input id="inNome" class="input" value="${c?esc(c.nome):''}" placeholder="Ex.: Lucas Gabriel da Silva" autocomplete="off" autocapitalize="characters"><span class="err" id="errNome"></span></div>
+    <div class="field"><label for="inNasc">${ic('calendar')}Data de nascimento *</label><input id="inNasc" class="input" type="date" max="${hoje}" value="${c?c.nasc||'':''}"><span class="hint">Toque no campo para abrir o calendário</span><span class="err" id="errNasc"></span></div>
+    <div class="field"><label for="inCpf">${ic('info')}CPF ou Cartão SUS</label><input id="inCpf" class="input" inputmode="numeric" value="${c?esc(c.cpf||''):''}" placeholder="000.000.000-00" oninput="mascaraDoc(this)" autocomplete="off"><span class="hint">Opcional. Evita cadastrar a mesma criança duas vezes</span><span class="err" id="errCpf"></span></div>
+    <div class="field"><label for="inUbs">${ic('building')}UBS *</label>${ubsPerfil?`<input id="inUbs" class="input" value="${esc(perfilAtual.ubs)}" readonly>`:`<select id="inUbs" class="select" onchange="atualizarAcsSugestoes()"><option value="">Selecione a UBS</option>${todasUbs.map(u=>`<option${u===ubsAtual?' selected':''}>${esc(u)}</option>`).join('')}</select>`}<span class="err" id="errUbs"></span></div>
+    <div class="field"><label for="inAcs">${ic('user')}ACS responsável</label><input id="inAcs" class="input" list="acsSug" value="${c?esc(c.acs||''):''}" placeholder="Comece a digitar o nome" autocomplete="off"><span class="hint">Aparecem os nomes já usados na UBS</span><datalist id="acsSug">${acsSugestoes(ubsAtual).map(a=>`<option value="${esc(a)}">`).join('')}</datalist></div>
+  </div>`;
+  const foot=`<span class="spacer"></span><button type="button" class="btn btn-secondary" onclick="${voltar}">Cancelar</button><button type="button" class="btn btn-primary" onclick="salvarCadastro('${c?c.id:''}')">${ic('check')}${c?'Salvar alterações':'Cadastrar criança'}</button>`;
+  abrirModal({tipo:'dialog',head,body,foot});
+  if(!c)setTimeout(()=>{const n=$('inNome');if(n)n.focus();},120);
+}
+function salvarCadastro(id){
+  if(!$('inNome')||!$('inNasc'))return;
+  const nome=$('inNome').value.trim().replace(/\s+/g,' ');
+  const nasc=$('inNasc').value;
+  const ubs=ubsDoFormulario();
+  const acs=$('inAcs').value.trim();
+  const cpf=$('inCpf').value.trim();
+  ['inNome','inNasc','inCpf','inUbs'].forEach(i=>$(i)&&$(i).classList.remove('is-invalid'));
+  ['errNome','errNasc','errCpf','errUbs'].forEach(e=>$(e)&&($(e).textContent=''));
+  let ok=true;
+  const marca=(campo,err,msg)=>{$(err).textContent=msg;$(campo).classList.add('is-invalid');if(ok)$(campo).focus();ok=false;};
+  if(!nome)marca('inNome','errNome','Escreva o nome da criança.');
+  if(!nasc)marca('inNasc','errNasc','Informe a data de nascimento.');
+  else if(nasc>hojeLocal())marca('inNasc','errNasc','A data de nascimento não pode ser futura.');
+  const dig=cpf.replace(/\D/g,'');
+  if(dig){const dup=dados.find(x=>x.id!==id&&String(x.cpf||'').replace(/\D/g,'')===dig);if(dup)marca('inCpf','errCpf','Já cadastrado para '+nomeCurto(dup.nome)+' ('+(dup.ubs||'sem UBS')+').');}
+  if(!ubs)marca('inUbs','errUbs','Selecione a UBS.');
+  if(!ok)return;
+  let cr=null;
+  if(id){cr=dados.find(x=>x.id===id);if(cr)Object.assign(cr,{nome,nasc,ubs,acs,cpf});}
+  else{cr={id:novaId(),nome,nasc,cpf,acs,ubs,doses:{}};dados.unshift(cr);}
+  if(cr){fbSalvarCrianca(cr,!id);auditar(id?'editar_crianca':'cadastrar_crianca',{criancaId:cr.id});}popularFiltros();renderLista();atualizarVisiveis();
+  toast(id?'Alterações salvas':'Criança cadastrada','ok');
+  if(cr)abrirCaderneta(cr.id);else fecharModal();
+}
+
+/* ===== Agenda ===== */
+let charts={};
+let agAno=null,agMes=null,agSel=null,agEventos={},agModo='cal',agItens=[],agModoEscolhido=false;
+const MESES_EXT=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MESES_ABR=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function renderAgenda(){
+  const fU=$('aUbs');const prev=fU.value;
+  const ubs=[...new Set(dadosFiltrados().map(c=>c.ubs).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  fU.innerHTML='<option value="">Todas as UBS</option>'+ubs.map(u=>`<option${u===prev?' selected':''}>${esc(u)}</option>`).join('');
+  const fu=(perfilAtual&&perfilAtual.tipo==='ubs')?perfilAtual.ubs:fU.value;
+  agItens=[];
+  dadosFiltrados().forEach(c=>{if(fu&&c.ubs!==fu)return;const px=proximaVacina(c);if(!px)return;agItens.push({c,px});});
+  const atr=agItens.filter(i=>i.px.dias<-GRACA).length;
+  const d7=agItens.filter(i=>i.px.dias>=-GRACA&&i.px.dias<=7).length;
+  const d30=agItens.filter(i=>i.px.dias>=-GRACA&&i.px.dias<=30).length;
+  $('kpisAgenda').innerHTML=
+    statHTML('atr','alert','Atrasadas',atr,'crianças com vacina vencida')+
+    statHTML('prox','clock','Próximos 7 dias',d7,'crianças para vacinar')+
+    statHTML('ag','calendar','Próximos 30 dias',d30,'crianças, para planejar o mês')+
+    statHTML('acc','baby','Com vacina pendente',agItens.length,'crianças no total');
+  agEventos={};
+  agItens.forEach(o=>{const k=isoLocal(o.px.venc);(agEventos[k]=agEventos[k]||[]).push(o);});
+  if(agAno==null){agAno=HOJE.getFullYear();agMes=HOJE.getMonth();}
+  // no celular a agenda abre em lista, que é mais fácil de ler
+  if(!agModoEscolhido){const m=window.innerWidth<760?'lista':'cal';if(m!==agModo){aplicarAgModo(m);}}
+  if(agModo==='cal')desenharCalendario();else renderAgLista();
+}
+function aplicarAgModo(m){
+  agModo=m;
+  $('agModoCal').classList.toggle('on',m==='cal');$('agModoLista').classList.toggle('on',m==='lista');
+  $('agCalView').classList.toggle('hidden',m!=='cal');$('agListaView').classList.toggle('hidden',m!=='lista');
+}
+function setAgModo(m){agModoEscolhido=true;aplicarAgModo(m);renderAgenda();}
+function agNavMes(delta){agMes+=delta;if(agMes<0){agMes=11;agAno--;}else if(agMes>11){agMes=0;agAno++;}agSel=null;desenharCalendario();}
+function agHoje(){agAno=HOJE.getFullYear();agMes=HOJE.getMonth();agSel=isoLocal(HOJE);desenharCalendario();}
+function agSelDia(iso){
+  agSel=(agSel===iso?null:iso);desenharCalendario();
+  if(agSel&&window.innerWidth<1180){setTimeout(()=>{const el=$('agcalDetalhe');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);}
+}
+function desenharCalendario(){
+  $('agcalTitulo').textContent=cap(MESES_EXT[agMes])+' de '+agAno;
+  const ini=new Date(agAno,agMes,1).getDay();const n=new Date(agAno,agMes+1,0).getDate();const hojeIso=isoLocal(HOJE);
+  let cells=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  for(let i=0;i<ini;i++)cells+='<div class="cal-cell empty"></div>';
+  for(let dia=1;dia<=n;dia++){
+    const iso=agAno+'-'+String(agMes+1).padStart(2,'0')+'-'+String(dia).padStart(2,'0');
+    const ev=agEventos[iso]||[];
+    const hj=iso===hojeIso?' hoje':'';
+    if(!ev.length){cells+=`<div class="cal-cell${hj}"><span class="cal-top-row"><span class="cal-num">${dia}</span></span></div>`;continue;}
+    const mind=Math.min(...ev.map(o=>o.px.dias));const cls=mind<-GRACA?'atr':mind<=30?'prox':'fut';
+    const nomes=`<span class="cal-names">${ev.slice(0,2).map(o=>`<span class="cal-name">${esc(nomeCurto(o.c.nome))}</span>`).join('')}${ev.length>2?`<span class="cal-name mais">+${ev.length-2}</span>`:''}</span>`;
+    cells+=`<button type="button" class="cal-cell tem${hj}${iso===agSel?' sel':''}" onclick="agSelDia('${iso}')" aria-label="Dia ${dia}: ${plural(ev.length,'criança','crianças')}"><span class="cal-top-row"><span class="cal-num">${dia}</span><span class="cal-count ${cls}">${ev.length}</span></span>${nomes}</button>`;
+  }
+  $('agcalGrid').innerHTML=cells;
+  renderAgDetalhe();
+}
+function agItemHTML(o){
+  const c=o.c,px=o.px;const pc=proxClasse(px.dias);const pq=proxQuando(px.dias);
+  const tg=pc==='fut'?`<span class="tag acc">${px.venc.toLocaleDateString('pt-BR')}</span>`:tagSt(pc,pq);
+  return `<button type="button" class="ag-item" onclick="abrirCaderneta('${c.id}')"><span class="ag-date ${pc}"><b>${String(px.venc.getDate()).padStart(2,'0')}</b><small>${MESES_ABR[px.venc.getMonth()]}</small></span><span class="ag-info"><span class="ag-nome" style="display:block">${esc(nomeCurto(c.nome))}</span><span class="ag-sub" style="display:block">${esc(proxVacNomes(px.doses))} · ${esc(c.ubs||'—')} · ACS ${esc(nomeCurto(c.acs)||'—')}</span></span>${tg}</button>`;
+}
+function renderAgDetalhe(){
+  let html='';
+  if(agSel){
+    const arr=(agEventos[agSel]||[]).slice().sort((a,b)=>a.c.nome.localeCompare(b.c.nome));
+    const d=new Date(agSel+'T00:00:00');
+    html+=`<h4>${cap(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}<span class="tag plain">${arr.length}</span></h4>`;
+    html+=arr.length?`<div class="ag-list">${arr.map(agItemHTML).join('')}</div>`:'<p class="muted" style="padding:0 12px 8px">Nenhuma vacina prevista neste dia.</p>';
+  }else{
+    html+='<p class="muted" style="padding:0 12px 4px">Selecione um dia no calendário para ver as crianças previstas.</p>';
+  }
+  const overdue=agItens.filter(o=>o.px.dias<-GRACA).sort((a,b)=>a.px.venc-b.px.venc);
+  html+=`<h4 style="text-transform:none">${ic('alert')}Vacinas atrasadas<span class="tag atr plain">${overdue.length}</span></h4>`;
+  html+=overdue.length?`<div class="ag-list">${overdue.map(agItemHTML).join('')}</div>`:'<p class="muted" style="padding:0 12px">Nenhuma criança com vacina atrasada.</p>';
+  $('agcalDetalhe').innerHTML=html;
+}
+function renderAgLista(){
+  const overdue=agItens.filter(o=>o.px.dias<-GRACA).sort((a,b)=>a.px.venc-b.px.venc);
+  const prox=agItens.filter(o=>o.px.dias>=-GRACA&&o.px.dias<=30).sort((a,b)=>(a.px.venc-b.px.venc)||a.c.nome.localeCompare(b.c.nome));
+  let html='';
+  if(overdue.length)html+=`<div class="ag-group"><div class="ag-group-h atr">${ic('alert')}Atrasadas<span class="tag atr plain">${overdue.length}</span></div><div class="ag-list">${overdue.map(agItemHTML).join('')}</div></div>`;
+  const porDia={};prox.forEach(o=>{const k=isoLocal(o.px.venc);(porDia[k]=porDia[k]||[]).push(o);});
+  Object.keys(porDia).sort().forEach(k=>{
+    const d=new Date(k+'T00:00:00');const dd=diasEntre(d,HOJE);
+    const rot=dd===0?'Hoje':dd===1?'Amanhã':d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'short'});
+    html+=`<div class="ag-group"><div class="ag-group-h prox">${ic(dd<=1?'clock':'calendar')}${cap(rot)}<span class="tag prox plain">${porDia[k].length}</span></div><div class="ag-list">${porDia[k].map(agItemHTML).join('')}</div></div>`;
+  });
+  $('agLista').innerHTML=html?`<p class="muted" style="padding:0 12px 14px">Primeiro as atrasadas, depois as dos próximos 30 dias, dia a dia. Toque no nome para abrir a caderneta.</p>`+html
+    :`<div class="empty">${ic('calendar')}<b>Nada previsto</b>Nenhuma vacina atrasada ou prevista para os próximos 30 dias.</div>`;
+}
+
+/* ===== Painel ===== */
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+let chartTentativas=0;
+const rotuloPonta={id:'rotuloPonta',afterDatasetsDraw(chart,args,opts){
+  const meta=chart.getDatasetMeta(0);const ctx=chart.ctx;
+  ctx.save();ctx.font='600 12px '+Chart.defaults.font.family;ctx.fillStyle=opts.color||'#475467';ctx.textBaseline='middle';ctx.textAlign='left';
+  meta.data.forEach((bar,i)=>{const v=chart.data.datasets[0].data[i];ctx.fillText(opts.fmt?opts.fmt(v):String(v),bar.x+6,bar.y);});
+  ctx.restore();
+}};
+const centroTexto={id:'centroTexto',afterDraw(chart){
+  const m=chart.getDatasetMeta(0);if(!m.data.length)return;
+  const {x,y}=m.data[0];const ctx=chart.ctx;const tot=chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
+  ctx.save();ctx.textAlign='center';
+  ctx.fillStyle=cssVar('--text');ctx.font='600 22px '+Chart.defaults.font.family;ctx.textBaseline='bottom';ctx.fillText(tot.toLocaleString('pt-BR'),x,y+4);
+  ctx.fillStyle=cssVar('--text-3');ctx.font='500 12px '+Chart.defaults.font.family;ctx.textBaseline='top';ctx.fillText('doses',x,y+6);
+  ctx.restore();
+}};
+function renderPainel(){
+  pendTodas=false;
+  const pu=(perfilAtual&&perfilAtual.tipo==='ubs')?'':($('pUbs').value||'');
+  const _df=dadosFiltrados().filter(c=>!pu||c.ubs===pu);
+  const s=statsGlobais(_df);
+  let apl=0,atr=0,prox=0;
+  _df.forEach(c=>SCHED.forEach(d=>{const st=statusDose(c,d).st;if(st==='ap')apl++;else if(st==='at')atr++;else if(st==='pr')prox++;}));
+  $('kpisPainel').innerHTML=
+    statHTML('acc','baby','Crianças acompanhadas',s.total,`${s.emdia} em dia · ${s.prox} vão vencer · ${s.comatr} atrasadas`)+
+    statHTML('pn','chart','Cobertura vacinal',s.cob+'%',`${s.apl} de ${s.dev} doses devidas aplicadas`,s.cob)+
+    statHTML('atr','alert','Doses atrasadas',atr,'em '+plural(s.comatr,'criança','crianças'))+
+    statHTML('prox','clock','Doses a vencer',prox,'nos próximos 30 dias');
+  desenharGraficos(apl,atr,prox,_df,pu);
+  renderTabelaPend(_df);
+}
+function semGraficos(){
+  const msg=`<div class="empty">${ic('chart')}<b>Gráficos indisponíveis</b>Eles precisam de internet para carregar. Os números acima e a tabela continuam valendo.</div>`;
+  ['wrapGrafUbs','wrapGrafAcs'].forEach(id=>{const el=$(id);if(el){el.style.height='auto';el.innerHTML=msg;}});
+  const st=$('grafStatus');if(st&&st.parentElement){st.parentElement.style.height='auto';st.parentElement.innerHTML=msg;}
+}
+function desenharGraficos(apl,atr,prox,_df,pu){
+  if(!window.Chart){if(++chartTentativas>20){semGraficos();return;}setTimeout(()=>desenharGraficos(apl,atr,prox,_df,pu),300);return;}
+  chartTentativas=0;
+  Object.values(charts).forEach(c=>c&&c.destroy());charts={};
+  $('wrapGrafUbs').innerHTML='<canvas id="grafUbs" role="img" aria-label="Gráfico de cobertura"></canvas>';
+  $('wrapGrafAcs').innerHTML='<canvas id="grafAcs" role="img" aria-label="Gráfico de doses atrasadas por ACS"></canvas>';
+  const ink=cssVar('--text'),ink2=cssVar('--text-2'),ink3=cssVar('--text-3'),grid=cssVar('--grid'),axis=cssVar('--border-strong'),surface=cssVar('--surface');
+  const accent=cssVar('--accent'),ok=cssVar('--ok'),warn=cssVar('--warn'),crit=cssVar('--crit');
+  Chart.defaults.font.family=getComputedStyle(document.body).fontFamily;Chart.defaults.font.size=12;Chart.defaults.color=ink3;
+  const tt={backgroundColor:ink,titleColor:cssVar('--bg'),bodyColor:cssVar('--bg'),padding:10,cornerRadius:8,displayColors:false,titleFont:{weight:'600'}};
+  const barra=(cor)=>({backgroundColor:cor,hoverBackgroundColor:cor,borderRadius:4,borderSkipped:'start',maxBarThickness:20,categoryPercentage:.78,barPercentage:.9});
+
+  // 1) Cobertura por UBS (coordenação) ou por ACS (UBS)
+  const porAcs=!!(pu||(perfilAtual&&perfilAtual.tipo==='ubs'));
+  const grupos={};_df.forEach(c=>{const k=porAcs?(c.acs||'Sem ACS'):(c.ubs||'Não informada');(grupos[k]=grupos[k]||[]).push(c);});
+  const cob=Object.entries(grupos).map(([k,l])=>{const st=statsGlobais(l);return {k,cob:st.cob,n:l.length,apl:st.apl,dev:st.dev};}).sort((a,b)=>(b.cob-a.cob)||a.k.localeCompare(b.k));
+  $('grafUbsTitulo').textContent=porAcs?'Cobertura por ACS':'Cobertura por UBS';
+  $('wrapGrafUbs').style.height=Math.max(150,cob.length*34+36)+'px';
+  charts.ubs=new Chart($('grafUbs'),{type:'bar',
+    data:{labels:cob.map(x=>porAcs?nomeCurto(x.k):x.k),datasets:[{data:cob.map(x=>x.cob),...barra(accent)}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:44}},animation:{duration:300},
+      plugins:{legend:{display:false},tooltip:{...tt,callbacks:{title:c=>cob[c[0].dataIndex].k,label:c=>{const x=cob[c.dataIndex];return `${x.cob}% · ${x.apl} de ${x.dev} doses · ${plural(x.n,'criança','crianças')}`;}}},rotuloPonta:{color:ink2,fmt:v=>v+'%'}},
+      scales:{x:{min:0,max:100,grid:{color:grid,drawTicks:false},border:{display:false},ticks:{stepSize:25,padding:6,callback:v=>v+'%'}},y:{grid:{display:false},border:{color:axis},ticks:{color:ink2,autoSkip:false}}}},
+    plugins:[rotuloPonta]});
+  $('tabUbs').innerHTML=`<summary>Ver dados em tabela</summary><table><thead><tr><th>${porAcs?'ACS':'UBS'}</th><th>Crianças</th><th>Aplicadas / devidas</th><th>Cobertura</th></tr></thead><tbody>${cob.map(x=>`<tr><td>${esc(x.k)}</td><td>${x.n}</td><td>${x.apl} / ${x.dev}</td><td>${x.cob}%</td></tr>`).join('')}</tbody></table>`;
+
+  // 2) Situação das doses
+  const tot=apl+atr+prox;
+  charts.status=new Chart($('grafStatus'),{type:'doughnut',
+    data:{labels:['Aplicadas','Atrasadas','A vencer (30 dias)'],datasets:[{data:[apl,atr,prox],backgroundColor:[ok,crit,warn],borderColor:surface,borderWidth:2,hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'70%',animation:{duration:300},
+      plugins:{legend:{display:false},tooltip:{...tt,callbacks:{label:c=>`${c.label}: ${c.raw} doses (${tot?Math.round(c.raw/tot*100):0}%)`}}}},
+    plugins:[centroTexto]});
+  $('legStatus').innerHTML=[['Aplicadas',apl,ok],['Atrasadas',atr,crit],['A vencer (30 dias)',prox,warn]]
+    .map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} <b>${v}</b> <span class="muted">${tot?Math.round(v/tot*100):0}%</span></span>`).join('');
+
+  // 3) Doses atrasadas por ACS
+  const acsMap={};_df.forEach(c=>{const r=resumo(c);if(r.atrasadas){const k=c.acs||'Sem ACS';acsMap[k]=(acsMap[k]||0)+r.atrasadas;}});
+  const acsE=Object.entries(acsMap).sort((a,b)=>(b[1]-a[1])||a[0].localeCompare(b[0]));
+  const top=acsE.slice(0,10);
+  if(!top.length){
+    $('wrapGrafAcs').style.height='auto';
+    $('wrapGrafAcs').innerHTML=`<div class="empty">${ic('check')}<b>Nenhuma dose atrasada</b>Todos os agentes estão com as doses em dia.</div>`;
+    $('tabAcs').innerHTML='';
+  }else{
+    $('wrapGrafAcs').style.height=Math.max(140,top.length*34+36)+'px';
+    charts.acs=new Chart($('grafAcs'),{type:'bar',
+      data:{labels:top.map(e=>nomeCurto(e[0])),datasets:[{data:top.map(e=>e[1]),...barra(crit)}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:32}},animation:{duration:300},
+        plugins:{legend:{display:false},tooltip:{...tt,callbacks:{title:c=>top[c[0].dataIndex][0],label:c=>plural(c.raw,'dose atrasada','doses atrasadas')}},rotuloPonta:{color:ink2}},
+        scales:{x:{beginAtZero:true,grid:{color:grid,drawTicks:false},border:{display:false},ticks:{precision:0,padding:6}},y:{grid:{display:false},border:{color:axis},ticks:{color:ink2,autoSkip:false}}}},
+      plugins:[rotuloPonta]});
+    $('tabAcs').innerHTML=`<summary>Ver todos os ACS em tabela (${acsE.length})</summary><table><thead><tr><th>ACS</th><th>Doses atrasadas</th></tr></thead><tbody>${acsE.map(e=>`<tr><td>${esc(e[0])}</td><td>${e[1]}</td></tr>`).join('')}</tbody></table>`;
+  }
+}
+let pendTodas=false;
+function verTodasPend(){pendTodas=true;renderTabelaPend(painelDados);}
+let painelDados=null;
+function renderTabelaPend(_df){
+  _df=_df||dadosFiltrados();painelDados=_df;
+  const pend=_df.map(c=>({c,r:resumo(c)})).filter(o=>o.r.atrasadas>0).sort((a,b)=>(b.r.atrasadas-a.r.atrasadas)||a.c.nome.localeCompare(b.c.nome));
+  $('pendSub').textContent=pend.length?plural(pend.length,'criança','crianças')+' com dose atrasada · toque para abrir a caderneta':'Nenhuma criança com dose atrasada';
+  if(!pend.length){$('tabelaPend').innerHTML=`<div class="empty">${ic('check')}<b>Tudo em dia</b>Nenhuma criança com dose atrasada.</div>`;return;}
+  const LIM=15;const vis=pendTodas?pend:pend.slice(0,LIM);
+  const rows=vis.map(({c,r})=>{
+    const chips=r.dosesAtrasadas.map(d=>{const v=vencDose(c,d).venc;const dias=diasEntre(HOJE,v);return `<span class="chip">${esc(d.vac.split(' ')[0])} ${esc(d.dose.replace('ª dose','ª').replace('Dose única','única').replace('Dose inicial','inicial').replace('Campanha anual','campanha').replace('Ao nascer','ao nascer').replace('Reforço','reforço'))} · ${dias}d</span>`;}).join('');
+    return `<tr tabindex="0" onclick="abrirCaderneta('${c.id}')" onkeydown="if(event.key==='Enter')abrirCaderneta('${c.id}')"><td class="t-name"><b>${esc(nomeCurto(c.nome))}</b><span>${idadeTxt(c.nasc)}</span></td><td class="t-ubs">${esc(c.ubs||'—')}</td><td data-l="ACS">${esc(nomeCurto(c.acs)||'—')}</td><td data-l="Doses atrasadas" class="num">${r.atrasadas}</td><td><div class="chips">${chips}</div></td><td class="t-act">${ic('chevR')}</td></tr>`;
+  }).join('');
+  $('tabelaPend').innerHTML=`<table class="table"><thead><tr><th>Criança</th><th>UBS</th><th>ACS</th><th>Doses atrasadas</th><th>Quais (dias de atraso)</th><th></th></tr></thead><tbody>${rows}</tbody></table>${pend.length>vis.length?`<div class="card-body" style="text-align:center"><button type="button" class="btn btn-secondary" onclick="verTodasPend()">Mostrar todas (${pend.length})</button></div>`:''}`;
+}
+
+/* ===== Tema ===== */
+function aplicarTema(t){
+  const root=document.documentElement;
+  if(t==='dark'||t==='light')root.setAttribute('data-theme',t);else root.removeAttribute('data-theme');
+}
+function toggleTheme(){
+  const root=document.documentElement,cur=root.getAttribute('data-theme');
+  const isDark=cur==='dark'||(cur!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const next=isDark?'light':'dark';
+  aplicarTema(next);
+  salvarPref('tema',next);
+  if(!$('sec-painel').classList.contains('hidden'))renderPainel();
+}
+
+/* ===== Guia de primeiro acesso ===== */
+function guiaVisto(){return !!(usuarioAtual&&usuarioAtual.prefs&&usuarioAtual.prefs.guiaVisto);}
+function marcarGuiaVisto(){if(usuarioAtual&&!guiaVisto())salvarPref('guiaVisto',true);}
+function exemploTrilha(){
+  const st=['ok','ok','ok','atr','prox','','',''];
+  return `<span class="track" aria-hidden="true">${MARCOS.map((m,i)=>`<span class="trk ${st[i]||''}"><i></i><em>${m.mes}m</em></span>`).join('')}</span>`;
+}
+function guiaPassos(){
+  const ubs=perfilAtual&&perfilAtual.tipo==='ubs';
+  const linha=(cls,icone,t,d)=>`<div class="g-row"><span class="g-ic ${cls}">${ic(icone)}</span><div><b>${t}</b><span>${d}</span></div></div>`;
+  return [
+    {cor:'var(--accent)',icone:'baby',titulo:'Boas-vindas!',
+     texto:`Aqui você acompanha as vacinas das crianças menores de 1 ano${ubs?' da sua UBS':''}. O sistema calcula sozinho a data de cada vacina e avisa quando alguma atrasa.`,
+     extra:linha('','baby','Crianças','Lista das crianças e a caderneta de cada uma')+linha('ag','calendar','Agenda','Quem precisa vacinar e em que dia')+linha('pn','chart','Painel','Os números da vacinação e as pendências')},
+    {cor:'var(--ok)',icone:'checkC',titulo:'O que cada cor quer dizer',
+     texto:'As cores são as mesmas em todas as telas.',
+     extra:linha('ok','checkC','Verde: em dia','A vacina já foi aplicada')+linha('prox','clock','Amarelo: vai vencer','A vacina vence nos próximos 30 dias')+linha('atr','alert','Vermelho: atrasada','Passou do dia e a vacina não foi aplicada')+linha('fut','circle','Cinza: ainda não','A criança ainda não chegou nessa idade')
+       +`<div class="g-track">${exemploTrilha()}<p>Na lista, cada criança tem essas barrinhas: uma para cada idade, do nascimento (0m) até 12 meses.</p></div>`},
+    {cor:'var(--agenda)',icone:'search',titulo:'Encontrar uma criança',
+     texto:'Digite o nome ou o CPF na busca. Não precisa de acento.',
+     extra:linha('atr','pointer','Quadros coloridos filtram a lista','Toque em "Atrasadas" para ver só quem está com vacina atrasada. Toque de novo para ver todas.')+linha('','user','Filtro por ACS','Escolha o agente para ver só as crianças dele.')},
+    {cor:'var(--painel)',icone:'syringe',titulo:'Registrar vacinas',
+     texto:'É assim que se lança uma vacina aplicada:',
+     extra:linha('','pointer','1. Toque na criança','A caderneta abre com o que ela precisa tomar.')+linha('','syringe','2. Toque em "Registrar vacinas aplicadas"','Escolha a data: hoje, ontem ou outra.')+linha('ok','check','3. Confira as marcadas e salve','Pronto: a próxima data é calculada sozinha.')
+       +`<p class="reg-aviso">${ic('help')}<span>Para ver este guia de novo, toque no botão de ajuda (?) no alto da tela.</span></p>`}
+  ];
+}
+let guiaI=0;
+function abrirGuia(i){
+  guiaI=Math.max(0,i||0);
+  let g=$('guia');
+  if(!g){g=document.createElement('div');g.id='guia';g.className='overlay is-guide';document.body.appendChild(g);
+    g.onclick=e=>{if(e.target===g)fecharGuia();};}
+  const P=guiaPassos();if(guiaI>=P.length)guiaI=P.length-1;
+  const p=P[guiaI];const ult=guiaI===P.length-1;
+  g.innerHTML=`<div class="guide" role="dialog" aria-modal="true" aria-labelledby="gTitulo" tabindex="-1">
+    <div class="g-art" style="--g:${p.cor}"><span class="g-big">${ic(p.icone)}</span></div>
+    <div class="g-body"><span class="g-step">Passo ${guiaI+1} de ${P.length}</span><h2 id="gTitulo">${p.titulo}</h2><p>${p.texto}</p><div class="g-extra">${p.extra}</div></div>
+    <div class="g-foot">
+      <div class="g-dots" aria-hidden="true">${P.map((_,k)=>`<i class="${k===guiaI?'on':''}"></i>`).join('')}</div>
+      ${guiaI>0?`<button type="button" class="btn btn-ghost" onclick="abrirGuia(${guiaI-1})">Voltar</button>`:`<button type="button" class="btn btn-ghost" onclick="fecharGuia()">Pular</button>`}
+      <button type="button" class="btn btn-primary" id="gProx" onclick="${ult?'fecharGuia()':`abrirGuia(${guiaI+1})`}">${ult?'Começar':'Próximo'}${ult?'':ic('chevR')}</button>
+    </div></div>`;
+  document.body.style.overflow='hidden';
+  setTimeout(()=>{const b=$('gProx');if(b)b.focus({preventScroll:true});},30);
+}
+function fecharGuia(){
+  const g=$('guia');if(g)g.remove();
+  marcarGuiaVisto();
+  if(!$('modal'))document.body.style.overflow='';
+}
+
+/* ===== Início ===== */
+window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('guia'))fecharGuia();else{const m=$('modal');if(m&&m.dataset.travado==='1')return;fecharModal();}});
+aplicarMarca(null);
+inicializarFirebase();
+</script>
+</body>
+</html>

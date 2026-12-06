@@ -1,0 +1,8 @@
+public/config.json
+node_modules/
+*.xlsx
+.DS_Store
+__pycache__/
+*.log
+firebase-debug.log
+firestore-debug.log

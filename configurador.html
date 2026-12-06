@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configurador do VacIM</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--border:#e4e7ec;--border-strong:#d0d5dd;--text:#101828;--text-2:#475467;--text-3:#667085;--accent:#2a78d6;--on-accent:#fff;--crit:#b42323;--ok:#067306;--warn:#9a5b00;--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5;color:var(--text);background:var(--bg)}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:20px 32px}
+header h1{font-size:20px;font-weight:600}
+header p{color:var(--text-3)}
+main{max-width:1180px;margin:0 auto;padding:24px 32px 64px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+@media (max-width:960px){main{grid-template-columns:1fr;padding:16px}header{padding:16px}}
+section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+section h2{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+section h2 span{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:12px}
+section>p{color:var(--text-3);font-size:13px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--text-2)}
+input,textarea,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:9px 11px;width:100%}
+textarea{min-height:84px;resize:vertical}
+textarea.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(42,120,214,.25)}
+small{font-weight:400;color:var(--text-3);font-size:12px}
+.req::after{content:" *";color:var(--crit)}
+.btn{font:inherit;font-weight:500;border-radius:8px;padding:9px 16px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer}
+.btn:hover{background:#f2f4f7}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cor{display:flex;gap:8px;align-items:center}
+.cor input[type=color]{width:52px;height:40px;padding:2px;cursor:pointer}
+.aviso{font-size:12.5px;margin-top:6px}
+.aviso.ok{color:var(--ok)}.aviso.ruim{color:var(--crit)}
+aside{position:sticky;top:16px}
+.prev{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.prev-brand{background:var(--accent);color:var(--on-accent);padding:24px;display:flex;flex-direction:column;gap:10px}
+.prev-logo{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;overflow:hidden}
+.prev-logo.img{background:#fff;padding:3px}
+.prev-logo img{width:100%;height:100%;object-fit:contain}
+.prev-logo svg{width:36px;height:36px}
+.prev-brand b{font-size:20px;line-height:1.2}
+.prev-brand small{color:inherit;opacity:.85}
+.prev-body{padding:18px 24px 22px;display:flex;flex-direction:column;gap:10px}
+.prev-body .fake{height:36px;border:1px solid var(--border-strong);border-radius:8px}
+.prev-body .fakebtn{height:40px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:600}
+.erros{background:#fdeeee;color:var(--crit);border-radius:10px;padding:12px 14px;font-size:13px;margin-top:12px}
+.erros:empty{display:none}
+.saida textarea{min-height:200px}
+.nota{font-size:12.5px;color:var(--text-3);margin-top:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#f2f4f7;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Configurador do VacIM</h1>
+  <p>VacIM · Vacinação Infantil Municipal. Preencha os dados da sua secretaria. Esta página funciona sem internet e não envia nada para lugar nenhum.</p>
+</header>
+<main>
+<div>
+  <section>
+    <h2><span>1</span>Projeto Firebase</h2>
+    <p>No Firebase Console, em Configurações do projeto &gt; Seus apps, copie o bloco <code>firebaseConfig</code> e cole abaixo.</p>
+    <label>Colar firebaseConfig<textarea id="snippet" class="mono" placeholder="const firebaseConfig = { apiKey: '...', authDomain: '...', projectId: '...' };"></textarea></label>
+    <div class="row" style="margin:10px 0 14px"><button type="button" class="btn" onclick="lerSnippet()">Preencher os campos</button><span id="snipMsg" class="aviso"></span></div>
+    <div class="grid">
+      <label class="full"><span class="req">API Key</span><input id="apiKey" spellcheck="false"></label>
+      <label><span class="req">Auth Domain</span><input id="authDomain" spellcheck="false" placeholder="projeto.firebaseapp.com"></label>
+      <label><span class="req">Project ID</span><input id="projectId" spellcheck="false"></label>
+      <label>Storage Bucket<input id="storageBucket" spellcheck="false"></label>
+      <label>Messaging Sender ID<input id="messagingSenderId" spellcheck="false"></label>
+      <label class="full">App ID<input id="appId" spellcheck="false"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>2</span>Órgão responsável</h2>
+    <p>Aparece no login, no termo de confidencialidade e no aviso de privacidade.</p>
+    <div class="grid">
+      <label class="full"><span class="req">Nome do órgão</span><input id="orgNome" placeholder="Secretaria Municipal de Saúde de ..."></label>
+      <label>Município<input id="orgMunicipio"></label>
+      <label>UF<input id="orgUf" maxlength="2" style="text-transform:uppercase"></label>
+      <label class="full">Onde o Firestore guarda os dados<select id="localDados">
+        <option value="São Paulo (southamerica-east1)">São Paulo (southamerica-east1)</option>
+        <option value="">Outra região (preencher o aviso de transferência internacional)</option>
+      </select><small>Veja em Firebase Console &gt; Firestore Database &gt; aba Dados, no alto da página.</small></label>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>3</span>Encarregado de dados (LGPD art. 41)</h2>
+    <p>A pessoa que responde aos titulares e à ANPD. A lei exige divulgar o contato.</p>
+    <div class="grid">
+      <label>Nome<input id="encNome"></label>
+      <label>E-mail<input id="encEmail" type="email"></label>
+      <label class="full">Política de retenção<textarea id="retencao" placeholder="Ex.: Os registros são mantidos até a criança completar 5 anos e depois anonimizados para fins estatísticos."></textarea><small>Deixe vazio para usar o texto padrão, que remete à política da secretaria.</small></label>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>4</span>Identidade visual</h2>
+    <p>Nome, cor e logo que as equipes vão ver.</p>
+    <div class="grid">
+      <label><span class="req">Nome do sistema</span><input id="mkNome" value="VacIM"></label>
+      <label>Público acompanhado<input id="mkPublico" value="Menores de 1 ano"></label>
+      <label class="full">Descrição no login<input id="mkDesc" value="Acompanhamento do calendário vacinal das crianças menores de 1 ano, por UBS e por ACS."></label>
+      <label class="full">Nome do perfil de coordenação<input id="mkCoord" value="Coordenação de Imunização"></label>
+      <label>Cor principal
+        <span class="cor"><input type="color" id="mkCorPick" value="#2a78d6"><input id="mkCor" value="#2a78d6" maxlength="7" spellcheck="false"></span>
+        <span id="corAviso" class="aviso"></span>
+      </label>
+      <label>Logo (PNG, JPG ou SVG)<input type="file" id="mkLogo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><small>Será ajustada para 256 × 256 px.</small></label>
+      <div class="full row"><button type="button" class="btn" id="btnLogo" onclick="baixarLogo()" disabled>Baixar logo.png</button><button type="button" class="btn" onclick="tirarLogo()">Sem logo</button><small>Salve o arquivo em <code>public/marca/logo.png</code>.</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>5</span>Unidades de saúde</h2>
+    <p>Uma por linha, escrita do mesmo jeito que vai aparecer no cadastro das crianças.</p>
+    <textarea id="ubs" placeholder="UBS Centro&#10;UBS Vila Nova"></textarea>
+  </section>
+
+  <section class="saida">
+    <h2><span>6</span>Resultado</h2>
+    <p>Use <strong>uma</strong> das duas formas, conforme a publicação (veja docs/CONFIGURACAO.md).</p>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" class="btn pri" onclick="baixarConfig()">Baixar config.json</button>
+      <button type="button" class="btn" onclick="copiarVariavel()">Copiar para a variável APP_CONFIG</button>
+      <span id="copMsg" class="aviso"></span>
+    </div>
+    <div id="erros" class="erros"></div>
+    <textarea id="saida" class="mono" readonly></textarea>
+    <p class="nota">O <code>config.json</code> nunca deve ir para um repositório público. A chave do Firebase não é senha, mas deve ser restrita ao endereço do sistema no Google Cloud.</p>
+  </section>
+</div>
+
+<aside>
+  <div class="prev" id="prev">
+    <div class="prev-brand">
+      <div class="prev-logo" id="pvLogo"></div>
+      <b id="pvNome"></b>
+      <small id="pvOrg"></small>
+    </div>
+    <div class="prev-body">
+      <b>Entrar</b>
+      <div class="fake"></div><div class="fake"></div>
+      <div class="fakebtn">Entrar</div>
+    </div>
+  </div>
+  <p class="nota">Prévia da tela de login.</p>
+</aside>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let logoPng='';
+
+function hexRgb(h){const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'').trim());if(!m)return null;const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255];}
+function lum(r){const c=r.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function contraste(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+
+function lerSnippet(){
+  const t=$('snippet').value;const ks=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];let n=0;
+  ks.forEach(k=>{const m=t.match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\']([^"\'\\s,]+)["\']'));if(m){$(k).value=m[1];n++;}});
+  $('snipMsg').textContent=n?n+' campos preenchidos':'Não encontrei os campos no texto colado';
+  $('snipMsg').className='aviso '+(n?'ok':'ruim');atualizar();
+}
+
+function corAtual(){return hexRgb($('mkCor').value)?$('mkCor').value.trim().toLowerCase():'#2a78d6';}
+$('mkCorPick').addEventListener('input',()=>{$('mkCor').value=$('mkCorPick').value;atualizar();});
+$('mkCor').addEventListener('input',()=>{if(hexRgb($('mkCor').value))$('mkCorPick').value=corAtual();atualizar();});
+
+$('mkLogo').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d');
+    const w=img.naturalWidth||256,h=img.naturalHeight||256,esc=Math.min(240/w,240/h);
+    ctx.drawImage(img,(256-w*esc)/2,(256-h*esc)/2,w*esc,h*esc);
+    logoPng=c.toDataURL('image/png');URL.revokeObjectURL(url);$('btnLogo').disabled=false;atualizar();
+  };
+  img.onerror=()=>{alert('Não consegui abrir esta imagem.');URL.revokeObjectURL(url);};
+  img.src=url;
+});
+function tirarLogo(){logoPng='';$('mkLogo').value='';$('btnLogo').disabled=true;atualizar();}
+function baixarLogo(){if(!logoPng)return;const a=document.createElement('a');a.href=logoPng;a.download='logo.png';a.click();}
+
+function montar(){
+  const v=id=>$(id).value.trim();
+  const cfg={
+    firebase:{apiKey:v('apiKey'),authDomain:v('authDomain'),projectId:v('projectId'),storageBucket:v('storageBucket'),messagingSenderId:v('messagingSenderId'),appId:v('appId')},
+    orgao:{nome:v('orgNome'),municipio:v('orgMunicipio'),uf:v('orgUf').toUpperCase()},
+    encarregado:{nome:v('encNome'),email:v('encEmail')},
+    marca:{nomeSistema:v('mkNome'),publico:v('mkPublico'),descricao:v('mkDesc'),rotuloCoordenacao:v('mkCoord'),corPrimaria:corAtual(),logo:logoPng?'marca/logo.png':''},
+    ubs:$('ubs').value.split('\n').map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean).filter((s,i,a)=>a.indexOf(s)===i)
+  };
+  if(v('localDados'))cfg.localDados=v('localDados');
+  if(v('retencao'))cfg.retencao=v('retencao');
+  const erros=[];
+  if(!cfg.firebase.apiKey)erros.push('Falta a API Key.');
+  if(!cfg.firebase.authDomain)erros.push('Falta o Auth Domain.');
+  if(!cfg.firebase.projectId)erros.push('Falta o Project ID.');
+  if(!cfg.orgao.nome)erros.push('Falta o nome do órgão.');
+  if(!cfg.marca.nomeSistema)erros.push('Falta o nome do sistema.');
+  if(cfg.encarregado.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cfg.encarregado.email))erros.push('O e-mail do encarregado parece inválido.');
+  if(!cfg.encarregado.nome&&!cfg.encarregado.email)erros.push('Recomendado: informe o encarregado de dados (a LGPD exige divulgar o contato).');
+  return {cfg,erros};
+}
+function atualizar(){
+  const {cfg,erros}=montar();
+  $('saida').value=JSON.stringify(cfg,null,2);
+  $('erros').innerHTML=erros.map(e=>'• '+e).join('<br>');
+  const rgb=hexRgb(cfg.marca.corPrimaria);const cw=contraste(rgb,[255,255,255]);const on=cw>=4.5?'#ffffff':'#101828';
+  document.documentElement.style.setProperty('--accent',cfg.marca.corPrimaria);
+  document.documentElement.style.setProperty('--on-accent',on);
+  const av=$('corAviso');
+  if(cw>=4.5){av.textContent='Boa leitura com texto branco.';av.className='aviso ok';}
+  else if(contraste(rgb,[16,24,40])>=4.5){av.textContent='Cor clara: o sistema vai usar texto escuro sobre ela.';av.className='aviso ok';}
+  else{av.textContent='Contraste fraco. Prefira uma cor mais escura.';av.className='aviso ruim';}
+  $('pvNome').textContent=cfg.marca.nomeSistema||'Nome do sistema';
+  const sa=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const jaTem=cfg.orgao.municipio&&sa(cfg.orgao.nome).includes(sa(cfg.orgao.municipio));
+  $('pvOrg').textContent=[cfg.orgao.nome,[jaTem?'':cfg.orgao.municipio,cfg.orgao.uf].filter(Boolean).join(' · ')].filter(Boolean).join(' · ');
+  const pl=$('pvLogo');
+  if(logoPng){pl.className='prev-logo img';pl.innerHTML='<img alt="" src="'+logoPng+'">';}
+  else{pl.className='prev-logo';pl.innerHTML='<svg viewBox="0 0 48 48"><path d="M24 5C24 5 10 20 10 30.5a14 14 0 0 0 28 0C38 20 24 5 24 5Z" fill="'+on+'"/><path d="M24 23v14M17 30h14" stroke="'+cfg.marca.corPrimaria+'" stroke-width="3.4" stroke-linecap="round"/></svg>';}
+}
+function obrigatoriosOk(){const {erros}=montar();const graves=erros.filter(e=>e.startsWith('Falta'));if(graves.length){alert('Antes de gerar:\n\n'+graves.join('\n'));return false;}return true;}
+function baixarConfig(){
+  if(!obrigatoriosOk())return;
+  const blob=new Blob([JSON.stringify(montar().cfg,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='config.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+async function copiarVariavel(){
+  if(!obrigatoriosOk())return;
+  const txt=JSON.stringify(montar().cfg);
+  try{await navigator.clipboard.writeText(txt);}
+  catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+  $('copMsg').textContent='Copiado. Cole como valor da variável APP_CONFIG.';$('copMsg').className='aviso ok';
+}
+document.querySelectorAll('input:not([type=file]):not([type=color]),textarea:not(#saida),select').forEach(el=>el.addEventListener('input',atualizar));
+atualizar();
+</script>
+</body>
+</html>
