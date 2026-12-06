@@ -44,7 +44,7 @@ def servidor():
     return s, 'http://127.0.0.1:%d/index.html' % s.server_address[1]
 
 async def abrir(navegador, url, cfg, largura=1280, altura=800):
-    ctx = await navegador.new_context(accept_downloads=True, viewport={'width': largura, 'height': altura})
+    ctx = await navegador.new_context(accept_downloads=True, locale='pt-BR', timezone_id='America/Fortaleza', viewport={'width': largura, 'height': altura})
     pg = await ctx.new_page()
     pg.erros = []
     pg.on('console', lambda m: m.type == 'error' and pg.erros.append(m.text))
@@ -75,7 +75,7 @@ async def main():
     srv, url = servidor()
     IMG.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None, args=['--lang=pt-BR'], env=dict(os.environ, LANG='pt_BR.UTF-8', LANGUAGE='pt_BR'))
 
         # ---------- login, termo e equipe de UBS ----------
         pg = await abrir(b, url, config())
@@ -203,7 +203,7 @@ async def main():
             await pg.evaluate("abrirCaderneta('f_001')"); await foto(pg, 'celular-caderneta')
 
         # ---------- configurador ----------
-        ctx = await b.new_context(accept_downloads=True, viewport={'width': 1280, 'height': 900})
+        ctx = await b.new_context(accept_downloads=True, locale='pt-BR', viewport={'width': 1280, 'height': 900})
         pg = await ctx.new_page(); erros = []
         pg.on('pageerror', lambda e: erros.append(str(e))); pg.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
         await pg.goto((RAIZ / 'configurador.html').as_uri())
